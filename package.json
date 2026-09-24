@@ -9,7 +9,7 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "deploy": "npm run build && gh-pages -d dist"
+    "deploy": "npm run build && gh-pages -d dist -b main"
   },
   "dependencies": {
     "@rolldown/binding-win32-x64-msvc": "^1.2.10",
