@@ -4,46 +4,56 @@ export interface ExperienceItem {
   organization: string;
   location: string;
   period: string;
-  type: "Campus Leadership & Logistics" | "Hands-On Technical Project Experience";
-  badge: string;
+  kind: "Leadership" | "Engineering" | "Certification";
   description: string;
   highlights: string[];
-  skills: string[];
+  tags: string[];
 }
 
 export const experiences: ExperienceItem[] = [
   {
-    id: "tedx-ipsa",
-    role: "Logistics Team Member",
-    organization: "TEDxIPSA",
+    id: "gdg-indore",
+    role: "Web Developer",
+    organization: "GDG On Campus Indore",
     location: "IPS Academy, Indore",
-    period: "Campus Event Coordination",
-    type: "Campus Leadership & Logistics",
-    badge: "Event Leadership",
-    description: "Contributed to event logistics and coordination activities, working with a team to support planning, stage management, attendee handling, and on-ground execution for the university TEDx event.",
+    period: "Campus Tech Community",
+    kind: "Leadership",
+    description:
+      "Contributing web development and technical support for Google Developer Group On Campus initiatives, building event interfaces and collaborating with student engineers.",
     highlights: [
-      "Collaborated with cross-functional student teams to execute schedule timelines smoothly",
-      "Coordinated on-ground logistics, speaker hospitality, and stage technical setup",
-      "Honed communication, problem-solving, and adaptability under time-sensitive scenarios"
+      "Built and maintained responsive web pages and event resources for campus developer sessions",
+      "Collaborated with student developers across workshops, code jams, and technical community events"
     ],
-    skills: ["Teamwork", "Event Logistics", "Coordination", "Problem Solving", "Communication"]
+    tags: ["React", "JavaScript", "Web Development", "Community"]
   },
   {
-    id: "technical-projects",
-    role: "Full-Stack & Backend Development",
-    organization: "Self-Directed Technical Engineering",
-    location: "Indore, India",
-    period: "Continuous Practicum",
-    type: "Hands-On Technical Project Experience",
-    badge: "Engineering Practicum",
-    description: "Extensive hands-on software development experience acquired through building full-stack applications, designing REST APIs, modeling relational databases, and debugging complex distributed flows.",
+    id: "tedx-ipsa",
+    role: "Logistics Head",
+    organization: "TEDxIPSA Indore",
+    location: "IPS Academy, Indore",
+    period: "Campus Leadership",
+    kind: "Leadership",
+    description:
+      "Led end-to-end operational logistics and cross-team coordination for the university TEDx conference, managing speaker schedules, stage execution, and on-ground teams.",
     highlights: [
-      "Engineered backend microservices and RESTful endpoints using Java and Spring Boot",
-      "Built modern, accessible frontend interfaces with React, JavaScript, and Tailwind CSS",
-      "Integrated SQL databases with transaction integrity, foreign key constraints, and queries",
-      "Maintained version control workflows, branching models, and clean commit history on Git/GitHub",
-      "Practiced rigorous problem solving across fundamental data structures and algorithmic patterns"
+      "Directed logistics planning, timeline execution, and vendor/venue coordination across student teams",
+      "Managed speaker hospitality, stage readiness, and real-time issue resolution during live sessions"
     ],
-    skills: ["Java", "Spring Boot", "REST APIs", "React", "MySQL", "Git & GitHub", "DSA"]
+    tags: ["Operations", "Team Leadership", "Execution", "Communication"]
+  },
+  {
+    id: "java-specialization",
+    role: "Java Software Engineering & OOP Specialization",
+    organization: "42-Hour Intensive Certification",
+    location: "Core Java & JVM",
+    period: "Certified",
+    kind: "Certification",
+    description:
+      "Completed a 42-hour technical specialization covering Core Java, Object-Oriented Programming architecture, multithreading, collections, exception handling, and JVM internals.",
+    highlights: [
+      "Applied multithreading, concurrency primitives, and OOP design patterns to backend systems",
+      "Backed practical backend work including the Distributed URL Shortener and UPI Offline Mesh"
+    ],
+    tags: ["Core Java", "Multithreading", "JVM", "OOP"]
   }
 ];

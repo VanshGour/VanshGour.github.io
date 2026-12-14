@@ -1,39 +1,33 @@
 import React, { useState } from "react";
-import { Mail, Send, Check, Copy, Sparkles, MapPin, MessageSquare } from "lucide-react";
+import { Mail, Send, Check, Copy, MapPin, Phone, FileText } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "./Icons";
-import confetti from "canvas-confetti";
 import { profile } from "../data/profile";
 
-export const Contact: React.FC = () => {
+interface ContactProps {
+  onOpenResume: () => void;
+}
+
+export const Contact: React.FC<ContactProps> = ({ onOpenResume }) => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
-  
   const [errors, setErrors] = useState<{ name?: string; email?: string; message?: string }>({});
-  const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
+  const [sent, setSent] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
 
   const validate = () => {
     const newErrors: { name?: string; email?: string; message?: string } = {};
-
-    if (!name.trim()) {
-      newErrors.name = "Name is required";
-    }
-
+    if (!name.trim()) newErrors.name = "Name is required";
     if (!email.trim()) {
       newErrors.email = "Email is required";
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      newErrors.email = "Please enter a valid email address";
+      newErrors.email = "Enter a valid email address";
     }
-
     if (!message.trim()) {
       newErrors.message = "Message is required";
     } else if (message.trim().length < 10) {
-      newErrors.message = "Message must be at least 10 characters";
-    } else if (message.trim().length > 1000) {
-      newErrors.message = "Message cannot exceed 1000 characters";
+      newErrors.message = "Please include at least 10 characters";
     }
-
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
@@ -42,257 +36,187 @@ export const Contact: React.FC = () => {
     e.preventDefault();
     if (!validate()) return;
 
-    setStatus("sending");
-
-    try {
-      confetti({
-        particleCount: 50,
-        spread: 60,
-        origin: { y: 0.8 },
-        colors: ["#E50914", "#FF1A1A", "#FFFFFF"],
-      });
-    } catch {
-      // ignore
-    }
-
-    setTimeout(() => {
-      const subject = encodeURIComponent(`Portfolio Contact from ${name}`);
-      const body = encodeURIComponent(
-        `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
-      );
-      window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
-
-      setStatus("sent");
-      setTimeout(() => setStatus("idle"), 4000);
-    }, 600);
+    const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
+    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+    setSent(true);
+    setTimeout(() => setSent(false), 4000);
   };
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(profile.email);
     setCopiedEmail(true);
-    setTimeout(() => setCopiedEmail(false), 2500);
+    setTimeout(() => setCopiedEmail(false), 2200);
   };
 
   return (
-    <section id="contact" className="relative py-24 sm:py-32 overflow-hidden">
-      {/* Background glow */}
-      <div className="absolute top-1/2 left-10 w-96 h-96 rounded-full bg-[#E50914]/5 blur-[140px] pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="mb-14">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.03] border border-white/10 text-xs font-mono text-[#E50914] mb-3">
-            <span>08</span>
-            <span className="text-white/30">—</span>
-            <span className="text-white/80">CONTACT</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-white tracking-tight mb-3">
-            Let's talk.
+    <section id="contact" className="py-20 sm:py-28">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        <div className="mb-12">
+          <span className="font-mono text-xs text-[#E50914] uppercase tracking-widest block mb-2">
+            Contact
+          </span>
+          <h2 className="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
+            Get in touch
           </h2>
-          <p className="text-base sm:text-lg text-[#B3B3B3] max-w-2xl leading-relaxed">
-            Whether it's an internship opportunity, software development role, technical collaboration, or an interesting project, feel free to reach out.
+          <p className="text-sm sm:text-base text-zinc-400 mt-2 max-w-2xl">
+            Open to Agentic AI, Backend Engineering, and SDE roles or internships (on-site in Indore or relocation).
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          
-          {/* Left Column: Contact Details Cards */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Direct Channels */}
           <div className="lg:col-span-5 space-y-4">
-            
-            {/* Email Card */}
-            <div className="p-6 rounded-2xl bg-white/[0.03] border border-white/[0.08] hover:border-[#E50914]/40 backdrop-blur-xl transition-all duration-300">
-              <div className="flex items-center justify-between mb-4">
-                <div className="w-10 h-10 rounded-xl bg-[#E50914]/10 border border-[#E50914]/30 flex items-center justify-center">
-                  <Mail className="w-5 h-5 text-[#E50914]" />
-                </div>
+            <div className="surface-card rounded-2xl p-5">
+              <div className="flex items-center justify-between mb-3">
+                <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-400 flex items-center gap-2">
+                  <Mail className="w-3.5 h-3.5 text-[#E50914]" />
+                  Email
+                </span>
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white/[0.04] hover:bg-white/10 border border-white/10 text-[11px] font-mono text-[#B3B3B3] hover:text-white transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 font-mono text-[11px] text-zinc-300 cursor-pointer transition-colors"
                 >
                   {copiedEmail ? (
                     <>
-                      <Check className="w-3.5 h-3.5 text-emerald-400" />
-                      <span className="text-emerald-400">Copied!</span>
+                      <Check className="w-3 h-3 text-emerald-400" />
+                      <span className="text-emerald-400">Copied</span>
                     </>
                   ) : (
                     <>
-                      <Copy className="w-3.5 h-3.5" />
-                      <span>Copy Email</span>
+                      <Copy className="w-3 h-3" />
+                      <span>Copy</span>
                     </>
                   )}
                 </button>
               </div>
-
-              <span className="text-[10px] font-mono text-[#737373] uppercase tracking-wider block mb-1">
-                EMAIL DIRECT
-              </span>
               <a
                 href={`mailto:${profile.email}`}
-                className="font-display font-semibold text-base sm:text-lg text-white hover:text-[#FF1A1A] transition-colors break-all"
+                className="font-display font-semibold text-base text-white hover:text-[#E50914] transition-colors break-all"
               >
                 {profile.email}
               </a>
             </div>
 
-            {/* LinkedIn Card */}
-            <div className="p-6 rounded-2xl bg-white/[0.03] border border-white/[0.08] hover:border-[#E50914]/40 backdrop-blur-xl transition-all duration-300">
-              <div className="flex items-center gap-3 mb-3">
-                <div className="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center">
-                  <LinkedinIcon className="w-5 h-5 text-white/80" />
-                </div>
-                <div>
-                  <span className="text-[10px] font-mono text-[#737373] uppercase tracking-wider block">
-                    PROFESSIONAL NETWORK
-                  </span>
-                  <a
-                    href={profile.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-display font-semibold text-base text-white hover:text-[#E50914] transition-colors"
-                  >
-                    linkedin.com/in/vanshgour
-                  </a>
-                </div>
+            <div className="surface-card rounded-2xl p-5 space-y-3 text-sm">
+              <div className="flex items-center gap-3 text-zinc-300">
+                <Phone className="w-4 h-4 text-[#E50914] shrink-0" />
+                <span className="font-mono text-xs">{profile.phone}</span>
+              </div>
+              <div className="flex items-center gap-3 text-zinc-300">
+                <MapPin className="w-4 h-4 text-[#E50914] shrink-0" />
+                <span className="text-xs text-zinc-400">{profile.location}</span>
               </div>
             </div>
 
-            {/* GitHub Card */}
-            <div className="p-6 rounded-2xl bg-white/[0.03] border border-white/[0.08] hover:border-[#E50914]/40 backdrop-blur-xl transition-all duration-300">
-              <div className="flex items-center gap-3 mb-3">
-                <div className="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center">
-                  <GithubIcon className="w-5 h-5 text-white/80" />
-                </div>
-                <div>
-                  <span className="text-[10px] font-mono text-[#737373] uppercase tracking-wider block">
-                    DEVELOPER PROFILE
-                  </span>
-                  <a
-                    href={profile.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-display font-semibold text-base text-white hover:text-[#E50914] transition-colors"
-                  >
-                    github.com/vanshgour
-                  </a>
-                </div>
+            <div className="surface-card rounded-2xl p-5 space-y-3">
+              <div className="flex items-center gap-2.5">
+                <a
+                  href={profile.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 inline-flex items-center justify-center gap-2 py-2.5 rounded-lg bg-white/[0.03] hover:bg-white/[0.07] border border-white/[0.08] text-xs font-mono text-zinc-200 transition-colors"
+                >
+                  <GithubIcon className="w-3.5 h-3.5" />
+                  <span>GitHub</span>
+                </a>
+                <a
+                  href={profile.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 inline-flex items-center justify-center gap-2 py-2.5 rounded-lg bg-white/[0.03] hover:bg-white/[0.07] border border-white/[0.08] text-xs font-mono text-zinc-200 transition-colors"
+                >
+                  <LinkedinIcon className="w-3.5 h-3.5" />
+                  <span>LinkedIn</span>
+                </a>
               </div>
-            </div>
 
-            {/* Location Tag */}
-            <div className="p-4 rounded-xl bg-white/[0.02] border border-white/[0.05] flex items-center gap-3 text-xs font-mono text-[#737373]">
-              <MapPin className="w-4 h-4 text-[#E50914]" />
-              <span>Indore, Madhya Pradesh, India • Open for Relocation</span>
+              <button
+                type="button"
+                onClick={onOpenResume}
+                className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-xs font-medium text-white transition-colors cursor-pointer"
+              >
+                <FileText className="w-3.5 h-3.5 text-[#E50914]" />
+                <span>Preview &amp; Download Resume PDF</span>
+              </button>
             </div>
-
           </div>
 
-          {/* Right Column: Glass Contact Form */}
+          {/* Direct Message Form */}
           <div className="lg:col-span-7">
-            <div className="p-6 sm:p-10 rounded-3xl bg-white/[0.03] border border-white/10 backdrop-blur-2xl shadow-[0_20px_60px_rgba(0,0,0,0.6)]">
-              
-              <div className="flex items-center justify-between pb-4 mb-6 border-b border-white/[0.08]">
-                <div className="flex items-center gap-2">
-                  <MessageSquare className="w-4 h-4 text-[#E50914]" />
-                  <span className="font-mono text-xs font-semibold uppercase tracking-wider text-white">
-                    DIRECT MESSAGE FORM
-                  </span>
-                </div>
-                <span className="text-[10px] font-mono text-[#737373]">MAILTO WORKFLOW</span>
-              </div>
-
-              <form onSubmit={handleSubmit} className="space-y-5">
-                
-                {/* Name */}
+            <form onSubmit={handleSubmit} className="surface-card rounded-2xl p-6 sm:p-8 space-y-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="name" className="block text-xs font-mono uppercase tracking-wider text-[#B3B3B3] mb-2">
-                    YOUR NAME <span className="text-[#E50914]">*</span>
+                  <label htmlFor="name" className="block font-mono text-[11px] uppercase tracking-wider text-zinc-400 mb-1.5">
+                    Name
                   </label>
                   <input
                     id="name"
                     type="text"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    placeholder="e.g. Alex Morgan"
-                    className="w-full px-4 py-3 rounded-xl bg-black/50 border border-white/10 focus:border-[#E50914] text-white text-sm outline-none transition-colors placeholder:text-[#555555]"
+                    placeholder="Your name"
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-black/60 border border-white/10 focus:border-[#E50914] text-sm text-white placeholder:text-zinc-600 outline-none transition-colors"
                   />
-                  {errors.name && (
-                    <p className="text-xs text-[#FF1A1A] mt-1 font-mono">{errors.name}</p>
-                  )}
+                  {errors.name && <p className="text-[11px] text-[#E50914] mt-1 font-mono">{errors.name}</p>}
                 </div>
 
-                {/* Email */}
                 <div>
-                  <label htmlFor="email" className="block text-xs font-mono uppercase tracking-wider text-[#B3B3B3] mb-2">
-                    YOUR EMAIL <span className="text-[#E50914]">*</span>
+                  <label htmlFor="email" className="block font-mono text-[11px] uppercase tracking-wider text-zinc-400 mb-1.5">
+                    Email
                   </label>
                   <input
                     id="email"
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="e.g. alex@company.com"
-                    className="w-full px-4 py-3 rounded-xl bg-black/50 border border-white/10 focus:border-[#E50914] text-white text-sm outline-none transition-colors placeholder:text-[#555555]"
+                    placeholder="you@company.com"
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-black/60 border border-white/10 focus:border-[#E50914] text-sm text-white placeholder:text-zinc-600 outline-none transition-colors"
                   />
-                  {errors.email && (
-                    <p className="text-xs text-[#FF1A1A] mt-1 font-mono">{errors.email}</p>
-                  )}
+                  {errors.email && <p className="text-[11px] text-[#E50914] mt-1 font-mono">{errors.email}</p>}
                 </div>
+              </div>
 
-                {/* Message */}
-                <div>
-                  <label htmlFor="message" className="block text-xs font-mono uppercase tracking-wider text-[#B3B3B3] mb-2">
-                    MESSAGE <span className="text-[#E50914]">*</span>
-                  </label>
-                  <textarea
-                    id="message"
-                    rows={5}
-                    value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Discuss an internship, full-time engineering opportunity, or technical question..."
-                    className="w-full px-4 py-3 rounded-xl bg-black/50 border border-white/10 focus:border-[#E50914] text-white text-sm outline-none transition-colors placeholder:text-[#555555] resize-none"
-                  />
-                  <div className="flex items-center justify-between mt-1 text-[11px] font-mono text-[#737373]">
-                    <span>{errors.message ? <span className="text-[#FF1A1A]">{errors.message}</span> : "Min 10 characters"}</span>
-                    <span>{message.length} / 1000</span>
-                  </div>
-                </div>
+              <div>
+                <label htmlFor="message" className="block font-mono text-[11px] uppercase tracking-wider text-zinc-400 mb-1.5">
+                  Message
+                </label>
+                <textarea
+                  id="message"
+                  rows={5}
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  placeholder="Share role details, project scope, or technical questions..."
+                  className="w-full px-3.5 py-2.5 rounded-lg bg-black/60 border border-white/10 focus:border-[#E50914] text-sm text-white placeholder:text-zinc-600 outline-none transition-colors resize-none"
+                />
+                {errors.message && <p className="text-[11px] text-[#E50914] mt-1 font-mono">{errors.message}</p>}
+              </div>
 
-                {/* Send Button */}
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+                <span className="font-mono text-[11px] text-zinc-500">
+                  Opens your mail client pre-filled to {profile.email}
+                </span>
                 <button
                   type="submit"
-                  disabled={status === "sending"}
-                  className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#C1121F] via-[#E50914] to-[#FF1A1A] text-white text-sm font-semibold shadow-[0_0_24px_rgba(229,9,20,0.4)] hover:shadow-[0_0_36px_rgba(229,9,20,0.6)] hover:scale-[1.01] active:scale-[0.99] transition-all duration-200 cursor-pointer disabled:opacity-60"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#E50914] hover:bg-[#c80812] text-white text-sm font-medium transition-colors cursor-pointer"
                 >
-                  {status === "sending" ? (
+                  {sent ? (
                     <>
-                      <Sparkles className="w-4 h-4 animate-spin text-white" />
-                      <span>Opening your email client...</span>
-                    </>
-                  ) : status === "sent" ? (
-                    <>
-                      <Check className="w-4 h-4 text-white" />
-                      <span>Email Client Opened!</span>
+                      <Check className="w-4 h-4" />
+                      <span>Draft Opened</span>
                     </>
                   ) : (
                     <>
-                      <span>SEND MESSAGE</span>
                       <Send className="w-4 h-4" />
+                      <span>Send Message</span>
                     </>
                   )}
                 </button>
-
-                <p className="text-center text-[11px] font-mono text-[#737373]">
-                  Submitting directly triggers your default email client with your drafted message.
-                </p>
-
-              </form>
-            </div>
+              </div>
+            </form>
           </div>
-
         </div>
-
       </div>
     </section>
   );

@@ -1,9 +1,14 @@
 import React from "react";
 import { motion } from "framer-motion";
 import type { Project } from "../data/projects";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Lock } from "lucide-react";
 import { GithubIcon } from "./Icons";
-import { UpiVisual, BoltlyVisual, PacketVisual, DsaVisual } from "./ProjectVisuals";
+import {
+  TaskSaathiVisual,
+  CareerPilotVisual,
+  UrlShortenerVisual,
+  DpiVisual
+} from "./ProjectVisuals";
 
 interface ProjectCardProps {
   project: Project;
@@ -14,14 +19,14 @@ interface ProjectCardProps {
 export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect, index }) => {
   const renderVisual = () => {
     switch (project.type) {
-      case "fintech":
-        return <UpiVisual />;
-      case "ev":
-        return <BoltlyVisual />;
-      case "network":
-        return <PacketVisual />;
-      case "dsa":
-        return <DsaVisual />;
+      case "tasksaathi":
+        return <TaskSaathiVisual />;
+      case "careerpilot":
+        return <CareerPilotVisual />;
+      case "urlshortener":
+        return <UrlShortenerVisual />;
+      case "dpi":
+        return <DpiVisual />;
       default:
         return null;
     }
@@ -29,80 +34,88 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect, ind
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.6, delay: index * 0.12 }}
-      className="group relative rounded-3xl bg-[#080808]/85 border border-white/[0.08] hover:border-[#E50914]/40 backdrop-blur-2xl p-6 sm:p-8 shadow-[0_20px_60px_rgba(0,0,0,0.6)] hover:shadow-[0_25px_70px_rgba(0,0,0,0.8),0_0_30px_rgba(229,9,20,0.1)] transition-all duration-300 flex flex-col justify-between"
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration: 0.4, delay: index * 0.08 }}
+      className="surface-card surface-card-hover rounded-2xl p-5 sm:p-7 flex flex-col justify-between"
     >
-      {/* Top Details & Category */}
       <div>
-        <div className="flex items-center justify-between mb-4">
-          <div className="flex items-center gap-2">
-            <span className="font-mono text-xs font-bold text-[#E50914] px-2.5 py-0.5 rounded bg-[#E50914]/10 border border-[#E50914]/30">
+        <div className="flex items-center justify-between gap-3 mb-4">
+          <div className="flex items-center gap-2.5">
+            <span className="font-mono text-[11px] font-semibold text-[#E50914]">
               {project.number}
             </span>
-            <span className="font-mono text-xs text-[#737373] uppercase tracking-wider">
+            <span className="text-zinc-700">/</span>
+            <span className="font-mono text-[11px] text-zinc-400 uppercase tracking-wider">
               {project.category}
             </span>
           </div>
-          <span className="w-1.5 h-1.5 rounded-full bg-white/20 group-hover:bg-[#E50914] transition-colors" />
         </div>
 
-        <h3 className="font-display font-bold text-2xl sm:text-3xl text-white mb-3 group-hover:text-white transition-colors">
+        <h3 className="font-display font-bold text-xl sm:text-2xl text-white mb-2.5 tracking-tight">
           {project.title}
         </h3>
 
-        <p className="text-sm text-[#B3B3B3] leading-relaxed mb-6">
+        <p className="text-sm text-zinc-400 leading-relaxed mb-4">
           {project.description}
         </p>
 
-        {/* Technology Chips */}
-        <div className="flex flex-wrap gap-2 mb-6">
-          {project.technologies.slice(0, 5).map((tech) => (
+        {/* Key Metric Badges */}
+        <div className="flex flex-wrap gap-1.5 mb-5">
+          {project.metrics.map((metric) => (
             <span
-              key={tech}
-              className="px-2.5 py-1 rounded-lg bg-white/[0.03] border border-white/[0.07] text-[11px] font-mono text-[#B3B3B3] group-hover:text-white group-hover:border-white/15 transition-colors"
+              key={metric}
+              className="px-2.5 py-1 rounded-md bg-[#E50914]/10 border border-[#E50914]/25 font-mono text-[11px] text-zinc-200"
             >
-              {tech}
+              {metric}
             </span>
           ))}
-          {project.technologies.length > 5 && (
-            <span className="px-2 py-1 rounded-lg bg-white/[0.02] border border-white/[0.05] text-[10px] font-mono text-[#737373]">
-              +{project.technologies.length - 5}
-            </span>
-          )}
         </div>
       </div>
 
-      {/* Embedded Project Visual Simulator */}
-      <div className="my-3 rounded-2xl overflow-hidden border border-white/[0.06] shadow-inner bg-black/40">
-        {renderVisual()}
+      {/* Interactive Domain Visual */}
+      <div className="my-2">{renderVisual()}</div>
+
+      {/* Tech Stack */}
+      <div className="flex flex-wrap gap-1.5 mt-4 mb-5">
+        {project.technologies.slice(0, 6).map((tech) => (
+          <span
+            key={tech}
+            className="px-2 py-0.5 rounded bg-white/[0.03] border border-white/[0.07] font-mono text-[10px] text-zinc-400"
+          >
+            {tech}
+          </span>
+        ))}
       </div>
 
-      {/* Bottom Action Footer */}
-      <div className="pt-6 mt-4 border-t border-white/[0.06] flex items-center justify-between">
+      {/* Card Footer */}
+      <div className="pt-4 border-t border-white/[0.07] flex items-center justify-between gap-3">
         <button
           type="button"
           onClick={() => onSelect(project)}
-          className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-white group-hover:text-[#FF1A1A] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-white hover:text-[#E50914] transition-colors cursor-pointer group"
         >
-          <span>View Case Study</span>
-          <ArrowRight className="w-4 h-4 group-hover:translate-x-1.5 transition-transform" />
+          <span>Architecture &amp; Case Study</span>
+          <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
         </button>
 
-        <div className="flex items-center gap-2">
+        {project.github ? (
           <a
             href={project.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="p-2 rounded-xl bg-white/[0.03] hover:bg-[#E50914]/20 border border-white/10 hover:border-[#E50914]/50 text-[#B3B3B3] hover:text-white transition-colors"
-            title="View GitHub Repository"
-            aria-label={`View GitHub repository for ${project.title}`}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-xs font-mono text-zinc-200 transition-colors"
           >
-            <GithubIcon className="w-4 h-4" />
+            <GithubIcon className="w-3.5 h-3.5" />
+            <span>Code</span>
           </a>
-        </div>
+        ) : (
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/[0.02] border border-white/[0.06] text-[11px] font-mono text-zinc-500">
+            <Lock className="w-3 h-3" />
+            <span>{project.repoStatus || "Private Repo"}</span>
+          </span>
+        )}
       </div>
     </motion.article>
   );

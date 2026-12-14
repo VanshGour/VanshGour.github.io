@@ -1,42 +1,186 @@
 import React from "react";
-import { Timeline } from "./Timeline";
-import { Briefcase } from "lucide-react";
+import { motion } from "framer-motion";
+import { GraduationCap, Award, Users, ArrowUpRight, Code2 } from "lucide-react";
+import { experiences } from "../data/experience";
+import { educationList } from "../data/education";
+import { profile } from "../data/profile";
+import { GithubIcon, LinkedinIcon } from "./Icons";
 
 export const Experience: React.FC = () => {
   return (
-    <section id="experience" className="relative py-24 sm:py-32 overflow-hidden">
-      {/* Background radial glow */}
-      <div className="absolute top-1/2 left-0 w-80 h-80 rounded-full bg-[#E50914]/5 blur-[120px] pointer-events-none" />
+    <section id="experience" className="py-20 sm:py-28 border-b border-white/[0.06]">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        <div className="mb-12">
+          <span className="font-mono text-xs text-[#E50914] uppercase tracking-widest block mb-2">
+            Background
+          </span>
+          <h2 className="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
+            Education, Leadership &amp; Certifications
+          </h2>
+          <p className="text-sm sm:text-base text-zinc-400 mt-2 max-w-2xl">
+            Academic training in Data Science backed by campus engineering communities, operational leadership, and verified coding practice.
+          </p>
+        </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
-          <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.03] border border-white/10 text-xs font-mono text-[#E50914] mb-3">
-              <span>04</span>
-              <span className="text-white/30">—</span>
-              <span className="text-white/80">EXPERIENCE</span>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Left 5 Columns: Education + Profiles */}
+          <div className="lg:col-span-5 space-y-5">
+            {educationList.map((edu, idx) => (
+              <motion.div
+                key={edu.id}
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.35, delay: idx * 0.08 }}
+                className="surface-card rounded-2xl p-6"
+              >
+                <div className="flex items-start justify-between gap-3 mb-3">
+                  <div className="flex items-center gap-2.5">
+                    <GraduationCap className="w-4 h-4 text-[#E50914] shrink-0" />
+                    <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-400">
+                      Education
+                    </span>
+                  </div>
+                  <span className="font-mono text-[11px] text-zinc-400">{edu.period}</span>
+                </div>
+
+                <h3 className="font-display font-bold text-lg text-white">{edu.degree}</h3>
+                <p className="text-sm text-zinc-400 mt-0.5">{edu.institute}</p>
+
+                <div className="mt-3 inline-flex items-center px-2.5 py-1 rounded bg-[#E50914]/10 border border-[#E50914]/25 font-mono text-xs text-white">
+                  {edu.score}
+                </div>
+
+                {edu.coursework && (
+                  <div className="mt-4 pt-4 border-t border-white/[0.06]">
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-500 block mb-2">
+                      Relevant Coursework
+                    </span>
+                    <div className="flex flex-wrap gap-1.5">
+                      {edu.coursework.map((course) => (
+                        <span
+                          key={course}
+                          className="px-2 py-0.5 rounded bg-white/[0.03] border border-white/[0.07] text-[11px] text-zinc-300"
+                        >
+                          {course}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </motion.div>
+            ))}
+
+            {/* Developer Profiles Card */}
+            <div className="surface-card rounded-2xl p-6">
+              <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-400 block mb-3">
+                Verified Profiles &amp; Languages
+              </span>
+              <div className="space-y-2">
+                <a
+                  href={profile.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between p-2.5 rounded-lg bg-white/[0.02] hover:bg-white/[0.06] border border-white/[0.06] transition-colors group"
+                >
+                  <div className="flex items-center gap-2.5 text-xs text-zinc-200">
+                    <GithubIcon className="w-4 h-4 text-zinc-400 group-hover:text-white" />
+                    <span>github.com/VanshGour</span>
+                  </div>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-zinc-500 group-hover:text-white" />
+                </a>
+
+                <a
+                  href={profile.leetcode}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between p-2.5 rounded-lg bg-white/[0.02] hover:bg-white/[0.06] border border-white/[0.06] transition-colors group"
+                >
+                  <div className="flex items-center gap-2.5 text-xs text-zinc-200">
+                    <Code2 className="w-4 h-4 text-zinc-400 group-hover:text-white" />
+                    <span>LeetCode · 150+ Solved</span>
+                  </div>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-zinc-500 group-hover:text-white" />
+                </a>
+
+                <a
+                  href={profile.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between p-2.5 rounded-lg bg-white/[0.02] hover:bg-white/[0.06] border border-white/[0.06] transition-colors group"
+                >
+                  <div className="flex items-center gap-2.5 text-xs text-zinc-200">
+                    <LinkedinIcon className="w-4 h-4 text-zinc-400 group-hover:text-white" />
+                    <span>LinkedIn · Vansh Gour</span>
+                  </div>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-zinc-500 group-hover:text-white" />
+                </a>
+              </div>
+
+              <div className="mt-4 pt-3 border-t border-white/[0.06] flex items-center justify-between text-xs font-mono text-zinc-400">
+                <span>Languages</span>
+                <span className="text-zinc-200">{profile.languages.join(" · ")}</span>
+              </div>
             </div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-white tracking-tight mb-3">
-              Learning by doing.
-            </h2>
-            <p className="text-base sm:text-lg text-[#B3B3B3] max-w-2xl">
-              Practical engineering experience developed through real-world software projects and campus leadership.
-            </p>
           </div>
 
-          <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white/[0.02] border border-white/[0.08] text-xs font-mono text-[#737373]">
-            <Briefcase className="w-4 h-4 text-[#E50914]" />
-            <span>Practicum & Campus Leadership</span>
+          {/* Right 7 Columns: Leadership & Certifications */}
+          <div className="lg:col-span-7 space-y-5">
+            {experiences.map((item, idx) => {
+              const Icon = item.kind === "Certification" ? Award : Users;
+              return (
+                <motion.div
+                  key={item.id}
+                  initial={{ opacity: 0, y: 14 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.35, delay: idx * 0.08 }}
+                  className="surface-card rounded-2xl p-6"
+                >
+                  <div className="flex flex-wrap items-start justify-between gap-2 mb-3 pb-3 border-b border-white/[0.06]">
+                    <div>
+                      <div className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#E50914] uppercase tracking-wider mb-1">
+                        <Icon className="w-3.5 h-3.5" />
+                        <span>{item.kind}</span>
+                      </div>
+                      <h3 className="font-display font-bold text-lg text-white">
+                        {item.role}
+                      </h3>
+                      <p className="text-xs text-zinc-400">
+                        {item.organization} · {item.location}
+                      </p>
+                    </div>
+                    <span className="font-mono text-[11px] text-zinc-500">{item.period}</span>
+                  </div>
+
+                  <p className="text-sm text-zinc-300 leading-relaxed mb-4">
+                    {item.description}
+                  </p>
+
+                  <ul className="space-y-1.5 mb-4">
+                    {item.highlights.map((h) => (
+                      <li key={h} className="text-xs text-zinc-400 flex items-start gap-2">
+                        <span className="text-[#E50914] mt-0.5">•</span>
+                        <span>{h}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="flex flex-wrap gap-1.5">
+                    {item.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="px-2 py-0.5 rounded bg-white/[0.03] border border-white/[0.06] font-mono text-[10px] text-zinc-400"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </motion.div>
+              );
+            })}
           </div>
         </div>
-
-        {/* Vertical Timeline */}
-        <div className="max-w-4xl">
-          <Timeline />
-        </div>
-
       </div>
     </section>
   );

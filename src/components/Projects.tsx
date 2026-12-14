@@ -1,61 +1,112 @@
 import React, { useState } from "react";
-import { projects } from "../data/projects";
+import { projects, moreRepositories } from "../data/projects";
 import type { Project } from "../data/projects";
 import { ProjectCard } from "./ProjectCard";
-import { ProjectModal } from "./ProjectModal";
-import { FolderGit2 } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { GithubIcon } from "./Icons";
 
-export const Projects: React.FC = () => {
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+interface ProjectsProps {
+  onSelectProject: (project: Project) => void;
+}
+
+export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
+  const [filter, setFilter] = useState<"all" | "ai" | "backend">("all");
+
+  const visibleProjects =
+    filter === "all" ? projects : projects.filter((p) => p.filterGroup === filter);
 
   return (
-    <section id="projects" className="relative py-24 sm:py-32 overflow-hidden">
-      {/* Background radial glow */}
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[700px] h-[700px] rounded-full bg-[#E50914]/4 blur-[140px] pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+    <section id="projects" className="py-20 sm:py-28 border-b border-white/[0.06]">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        {/* Header & Filters */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.03] border border-white/10 text-xs font-mono text-[#E50914] mb-3">
-              <span>03</span>
-              <span className="text-white/30">—</span>
-              <span className="text-white/80">SELECTED WORK</span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-white tracking-tight mb-3">
-              Things I've built.
+            <span className="font-mono text-xs text-[#E50914] uppercase tracking-widest block mb-2">
+              Selected Work
+            </span>
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
+              Systems &amp; AI Projects
             </h2>
-            <p className="text-base sm:text-lg text-[#B3B3B3] max-w-2xl">
-              A selection of projects exploring software development, backend systems, networking, and problem solving.
+            <p className="text-sm sm:text-base text-zinc-400 mt-2 max-w-2xl">
+              Production-minded projects spanning autonomous LLM agents, full-stack career tooling, Redis-accelerated backends, and C++ packet inspection.
             </p>
           </div>
 
-          <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white/[0.02] border border-white/[0.08] text-xs font-mono text-[#737373]">
-            <FolderGit2 className="w-4 h-4 text-[#E50914]" />
-            <span>Case Studies & Architectures</span>
+          <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-lg bg-white/[0.03] border border-white/[0.08] self-start md:self-auto">
+            {[
+              { id: "all", label: "All (4)" },
+              { id: "ai", label: "AI & Agents (2)" },
+              { id: "backend", label: "Backend & Systems (2)" }
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setFilter(tab.id as "all" | "ai" | "backend")}
+                className={`px-3 py-1.5 rounded-md text-xs font-mono whitespace-nowrap transition-colors cursor-pointer ${
+                  filter === tab.id
+                    ? "bg-[#E50914] text-white"
+                    : "text-zinc-400 hover:text-white"
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
           </div>
         </div>
 
-        {/* 2x2 Grid of Large Featured Project Cards */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
-          {projects.map((project, index) => (
+        {/* Flagship 2-Column Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
+          {visibleProjects.map((project, index) => (
             <ProjectCard
               key={project.id}
               project={project}
-              onSelect={(p) => setSelectedProject(p)}
+              onSelect={onSelectProject}
               index={index}
             />
           ))}
         </div>
 
-      </div>
+        {/* Additional Verified Repositories */}
+        <div className="mt-14 pt-10 border-t border-white/[0.07]">
+          <div className="flex items-center justify-between mb-6">
+            <h3 className="font-mono text-xs uppercase tracking-widest text-zinc-400">
+              Additional Engineering Repositories
+            </h3>
+            <a
+              href="https://github.com/VanshGour?tab=repositories"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-xs font-mono text-zinc-400 hover:text-white transition-colors"
+            >
+              <span>All on GitHub</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+          </div>
 
-      {/* Full Glass Project Case Study Modal */}
-      <ProjectModal
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
-      />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {moreRepositories.map((repo) => (
+              <a
+                key={repo.name}
+                href={repo.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group surface-card surface-card-hover rounded-xl p-5 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="font-display font-semibold text-white group-hover:text-[#E50914] transition-colors">
+                      {repo.name}
+                    </span>
+                    <GithubIcon className="w-4 h-4 text-zinc-500 group-hover:text-white transition-colors" />
+                  </div>
+                  <p className="font-mono text-[11px] text-zinc-500 mb-2.5">{repo.stack}</p>
+                  <p className="text-xs text-zinc-400 leading-relaxed">{repo.summary}</p>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
     </section>
   );
 };

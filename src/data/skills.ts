@@ -1,86 +1,65 @@
-export interface SkillItem {
-  name: string;
-  description?: string;
-}
-
 export interface SkillCategory {
   id: string;
   number: string;
   title: string;
-  description: string;
-  skills: SkillItem[];
+  subtitle: string;
+  items: {
+    name: string;
+    detail: string;
+  }[];
 }
 
 export const skillCategories: SkillCategory[] = [
   {
-    id: "programming",
+    id: "ai-agents",
     number: "01",
-    title: "PROGRAMMING LANGUAGES",
-    description: "Core languages used for building robust applications and algorithmic problem solving.",
-    skills: [
-      { name: "Java", description: "Primary OOP & Backend Language" },
-      { name: "JavaScript", description: "Modern ES6+ Web Development" },
-      { name: "Python", description: "Data Processing & Scripting" },
-      { name: "SQL", description: "Relational Queries & Schema Design" }
+    title: "AI & Agentic Systems",
+    subtitle: "Autonomous workflows, deterministic guardrails, and multilingual prompting.",
+    items: [
+      { name: "LLM APIs (Groq)", detail: "Low-latency inference & structured JSON outputs" },
+      { name: "Tool & Function Calling", detail: "Schema validation, retries & fallbacks" },
+      { name: "Scheduled Agent Loops", detail: "APScheduler autonomous follow-ups" },
+      { name: "Human-Escalation Logic", detail: "Confidence thresholds & missed-SLA handoffs" },
+      { name: "Hindi / Hinglish Prompting", detail: "Colloquial chat-to-task entity extraction" }
     ]
   },
   {
-    id: "core-cs",
+    id: "backend-data",
     number: "02",
-    title: "CORE COMPUTER SCIENCE",
-    description: "Fundamental theoretical and engineering foundations driving scalable software.",
-    skills: [
-      { name: "Data Structures & Algorithms", description: "Optimization & Problem Solving" },
-      { name: "Object-Oriented Programming", description: "Design Patterns & Architecture" },
-      { name: "DBMS", description: "Database Management Systems" },
-      { name: "Operating Systems", description: "Concurrency, Processes & Memory" },
-      { name: "Computer Networks", description: "Protocols, TCP/IP & HTTP" }
+    title: "Backend, APIs & Data",
+    subtitle: "Reliable services, webhook ingestion, caching, and relational modeling.",
+    items: [
+      { name: "Python & FastAPI", detail: "Async REST services & Pydantic validation" },
+      { name: "Java & Spring Boot", detail: "High-throughput services & JUnit testing" },
+      { name: "PostgreSQL & SQLAlchemy", detail: "Relational schemas, indexing & transactions" },
+      { name: "Redis", detail: "Multi-tier Cache-Aside & atomic Lua rate limiting" },
+      { name: "WhatsApp Cloud API & Webhooks", detail: "Idempotent ingestion & stateful context" },
+      { name: "JWT Auth & Bcrypt", detail: "Stateless authentication & access control" }
     ]
   },
   {
     id: "frontend",
     number: "03",
-    title: "FRONTEND DEVELOPMENT",
-    description: "Creating responsive, fast, and accessible user experiences with modern web standards.",
-    skills: [
-      { name: "React", description: "Component-Driven Architecture" },
-      { name: "JavaScript (ES6+)", description: "Dynamic Web Logic" },
-      { name: "HTML5", description: "Semantic Web Structure" },
-      { name: "CSS3 / Modern CSS", description: "Responsive Layouts & Glassmorphism" }
+    title: "Frontend & Web",
+    subtitle: "Clean, responsive interfaces built with modern component patterns.",
+    items: [
+      { name: "React", detail: "Stateful dashboards & interactive UI flows" },
+      { name: "JavaScript & TypeScript", detail: "Typed reducers, async APIs & ES6+" },
+      { name: "Tailwind CSS", detail: "Responsive design systems & layout precision" },
+      { name: "HTML5 & CSS3", detail: "Semantic markup & accessible interfaces" }
     ]
   },
   {
-    id: "backend",
+    id: "cs-tooling",
     number: "04",
-    title: "BACKEND & ARCHITECTURE",
-    description: "Designing reliable server-side services, business logic, and API endpoints.",
-    skills: [
-      { name: "Java", description: "Robust Enterprise Backend" },
-      { name: "Spring Boot", description: "Microservices & Web APIs" },
-      { name: "REST APIs", description: "Stateless Resource Routing" }
-    ]
-  },
-  {
-    id: "database",
-    number: "05",
-    title: "DATABASE & PERSISTENCE",
-    description: "Structuring, querying, and optimizing relational data layers.",
-    skills: [
-      { name: "MySQL", description: "Relational Database Management" },
-      { name: "SQL", description: "Complex Queries, Joins & Indexing" }
-    ]
-  },
-  {
-    id: "tools",
-    number: "06",
-    title: "TOOLS & ENVIRONMENT",
-    description: "Developer tooling, version control systems, and collaborative workflows.",
-    skills: [
-      { name: "Git", description: "Version Control & Branching" },
-      { name: "GitHub", description: "Code Hosting & Collaboration" },
-      { name: "VS Code", description: "Frontend Development IDE" },
-      { name: "IntelliJ IDEA", description: "Java & Spring Boot Development" },
-      { name: "Postman", description: "API Testing & Verification" }
+    title: "Core CS & Engineering Tooling",
+    subtitle: "Computer science fundamentals paired with daily shipping workflows.",
+    items: [
+      { name: "Data Structures & Algorithms", detail: "150+ LeetCode problems solved" },
+      { name: "Core CS Foundations", detail: "OOP, DBMS, Operating Systems & Computer Networks" },
+      { name: "Docker & Compose", detail: "Containerized multi-service environments" },
+      { name: "Git, GitHub, Postman & Maven", detail: "Version control, API verification & builds" },
+      { name: "AI-Assisted Engineering", detail: "Spec-first workflows with Claude Code & Cursor" }
     ]
   }
 ];
