@@ -1,13 +1,13 @@
 import React from "react";
 import { motion } from "framer-motion";
 import type { Project } from "../data/projects";
-import { ArrowRight, Lock } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { GithubIcon } from "./Icons";
 import {
-  TaskSaathiVisual,
   CareerPilotVisual,
   UrlShortenerVisual,
-  DpiVisual
+  DpiVisual,
+  TaskFlowVisual
 } from "./ProjectVisuals";
 
 interface ProjectCardProps {
@@ -19,14 +19,14 @@ interface ProjectCardProps {
 export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect, index }) => {
   const renderVisual = () => {
     switch (project.type) {
-      case "tasksaathi":
-        return <TaskSaathiVisual />;
       case "careerpilot":
         return <CareerPilotVisual />;
       case "urlshortener":
         return <UrlShortenerVisual />;
       case "dpi":
         return <DpiVisual />;
+      case "taskflow":
+        return <TaskFlowVisual />;
       default:
         return null;
     }
@@ -100,22 +100,15 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect, ind
           <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
         </button>
 
-        {project.github ? (
-          <a
-            href={project.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-xs font-mono text-zinc-200 transition-colors"
-          >
-            <GithubIcon className="w-3.5 h-3.5" />
-            <span>Code</span>
-          </a>
-        ) : (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/[0.02] border border-white/[0.06] text-[11px] font-mono text-zinc-500">
-            <Lock className="w-3 h-3" />
-            <span>{project.repoStatus || "Private Repo"}</span>
-          </span>
-        )}
+        <a
+          href={project.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-xs font-mono text-zinc-200 transition-colors"
+        >
+          <GithubIcon className="w-3.5 h-3.5" />
+          <span>Code</span>
+        </a>
       </div>
     </motion.article>
   );

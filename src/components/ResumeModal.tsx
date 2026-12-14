@@ -2,7 +2,6 @@ import React, { useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Download, ExternalLink, Mail, MapPin, Phone } from "lucide-react";
 import { profile } from "../data/profile";
-import { projects } from "../data/projects";
 import { educationList } from "../data/education";
 
 interface ResumeModalProps {
@@ -96,7 +95,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ open, onClose }) => {
                   {profile.name}
                 </h2>
                 <p className="text-sm font-medium text-[#E50914] mt-1">
-                  Agentic AI Engineer | Python, LLM Agents, FastAPI, WhatsApp Business API, SQL
+                  {profile.role}
                 </p>
                 <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mt-3 text-xs font-mono text-zinc-400">
                   <span className="inline-flex items-center gap-1.5">
@@ -131,52 +130,71 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ open, onClose }) => {
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
                   <div className="p-3 rounded-lg bg-white/[0.02] border border-white/[0.06]">
-                    <span className="text-white font-semibold block mb-1">AI & Agents</span>
-                    <span className="text-zinc-400">Groq LLM APIs, tool/function calling, structured JSON outputs, scheduled agent loops, escalation logic, Hindi/Hinglish prompting</span>
+                    <span className="text-white font-semibold block mb-1">Languages &amp; Frontend</span>
+                    <span className="text-zinc-400">Java, Python, SQL, JavaScript, HTML/CSS, React, Tailwind CSS</span>
                   </div>
                   <div className="p-3 rounded-lg bg-white/[0.02] border border-white/[0.06]">
-                    <span className="text-white font-semibold block mb-1">Backend & Data</span>
-                    <span className="text-zinc-400">FastAPI, SQLAlchemy, Spring Boot, WhatsApp Cloud API, webhooks, JWT Auth, Bcrypt, PostgreSQL, Redis</span>
+                    <span className="text-white font-semibold block mb-1">Backend &amp; Security</span>
+                    <span className="text-zinc-400">Spring Boot, FastAPI, REST APIs, Spring Security, JWT, Bcrypt</span>
                   </div>
                   <div className="p-3 rounded-lg bg-white/[0.02] border border-white/[0.06]">
-                    <span className="text-white font-semibold block mb-1">Languages & Frontend</span>
-                    <span className="text-zinc-400">Python, SQL, Java, JavaScript, TypeScript, C++, React, Tailwind CSS</span>
+                    <span className="text-white font-semibold block mb-1">Databases &amp; In-Memory</span>
+                    <span className="text-zinc-400">PostgreSQL (SQLAlchemy), Redis (Cache-Aside, Lua Rate Limiting)</span>
                   </div>
                   <div className="p-3 rounded-lg bg-white/[0.02] border border-white/[0.06]">
-                    <span className="text-white font-semibold block mb-1">Core CS & Tools</span>
-                    <span className="text-zinc-400">DSA (150+ LeetCode), OOP, DBMS, OS, Computer Networks, Docker, Git, Postman, JUnit, Maven, k6</span>
+                    <span className="text-white font-semibold block mb-1">Tools, DevOps &amp; Core CS</span>
+                    <span className="text-zinc-400">Docker, Git, GitHub, Postman, Maven, JUnit, OOP, Computer Network, OS</span>
                   </div>
                 </div>
               </div>
 
-              {/* Projects */}
+              {/* Resume Projects */}
               <div>
                 <h3 className="font-mono text-[11px] uppercase tracking-widest text-zinc-400 mb-3">
-                  Engineering Projects
+                  Projects
                 </h3>
                 <div className="space-y-4">
-                  {projects.map((p) => (
-                    <div key={p.id} className="p-4 rounded-xl bg-white/[0.02] border border-white/[0.06]">
-                      <div className="flex flex-wrap items-baseline justify-between gap-2 mb-1.5">
-                        <h4 className="font-display font-semibold text-white text-sm">
-                          {p.title}
-                        </h4>
-                        <span className="font-mono text-[11px] text-zinc-500">
-                          {p.technologies.slice(0, 5).join(" · ")}
-                        </span>
-                      </div>
-                      <p className="text-xs text-zinc-300 leading-relaxed mb-2">
-                        {p.description}
-                      </p>
-                      <div className="flex flex-wrap gap-1.5">
-                        {p.metrics.map((m) => (
-                          <span key={m} className="px-2 py-0.5 rounded bg-white/[0.04] border border-white/[0.07] font-mono text-[10px] text-zinc-300">
-                            {m}
-                          </span>
-                        ))}
-                      </div>
+                  <div className="p-4 rounded-xl bg-white/[0.02] border border-white/[0.06]">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+                      <h4 className="font-display font-semibold text-white text-sm">
+                        CareerPilot AI – Full-Stack AI Career Platform
+                      </h4>
+                      <a
+                        href="https://github.com/VanshGour/CareerPilot-AI"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-mono text-[11px] text-[#E50914] hover:underline"
+                      >
+                        github.com/VanshGour/CareerPilot-AI
+                      </a>
                     </div>
-                  ))}
+                    <ul className="space-y-1 text-xs text-zinc-300">
+                      <li>• Architected a full-stack career platform using FastAPI (REST APIs) and React, featuring an automated ATS resume scorer, AI bullet rewriter, and job application tracker.</li>
+                      <li>• Integrated LLM APIs (Groq) with structured prompt engineering to generate real-time resume feedback and simulate interactive interview questions.</li>
+                      <li>• Designed relational models in PostgreSQL (SQLAlchemy), secured auth with stateless JWT + Bcrypt, and containerized with Docker; tested endpoints via Postman.</li>
+                    </ul>
+                  </div>
+
+                  <div className="p-4 rounded-xl bg-white/[0.02] border border-white/[0.06]">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+                      <h4 className="font-display font-semibold text-white text-sm">
+                        Distributed URL Shortener with Redis Caching
+                      </h4>
+                      <a
+                        href="https://github.com/VanshGour/url-shortener"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-mono text-[11px] text-[#E50914] hover:underline"
+                      >
+                        github.com/VanshGour/url-shortener
+                      </a>
+                    </div>
+                    <ul className="space-y-1 text-xs text-zinc-300">
+                      <li>• Engineered a high-performance URL shortener in Java &amp; Spring Boot, handling high-throughput redirect traffic with sub-20ms p95 latency.</li>
+                      <li>• Implemented a multi-tier Redis Cache-Aside pattern with connection pooling, cutting database query load by 85%+.</li>
+                      <li>• Designed collision-free Base62 PostgreSQL mapping, atomic Redis Lua IP rate limiting, JUnit unit/integration tests, and Docker deployment.</li>
+                    </ul>
+                  </div>
                 </div>
               </div>
 
@@ -202,13 +220,12 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ open, onClose }) => {
 
                 <div>
                   <h3 className="font-mono text-[11px] uppercase tracking-widest text-zinc-400 mb-2.5">
-                    Certifications & Activities
+                    Certifications &amp; Activities
                   </h3>
                   <ul className="space-y-2 text-xs text-zinc-300 p-3.5 rounded-lg bg-white/[0.02] border border-white/[0.06]">
-                    <li>• Java Software Engineering & OOP Specialization (42 hrs) — Core Java, Multithreading, JVM</li>
-                    <li>• Web Developer, GDG On Campus Indore</li>
-                    <li>• Logistics Head, TEDxIPSA Indore</li>
-                    <li>• 150+ LeetCode problems solved · English, Hindi</li>
+                    <li>• Certifications: Java Software Engineering and OOP Specialization (42 hours) – Core Java, Multithreading, JVM</li>
+                    <li>• Leadership: Web Developer, GDG On Campus Indore; Logistics Head, TedXIPSA Indore</li>
+                    <li>• DSA: 150+ LeetCode problems solved</li>
                   </ul>
                 </div>
               </div>

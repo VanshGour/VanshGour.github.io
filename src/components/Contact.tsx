@@ -60,7 +60,7 @@ export const Contact: React.FC<ContactProps> = ({ onOpenResume }) => {
             Get in touch
           </h2>
           <p className="text-sm sm:text-base text-zinc-400 mt-2 max-w-2xl">
-            Open to Agentic AI, Backend Engineering, and SDE roles or internships (on-site in Indore or relocation).
+            Seeking Software Engineer roles &amp; internships (Java, Spring Boot, Python, FastAPI, React, PostgreSQL, Redis).
           </p>
         </div>
 

@@ -10,7 +10,7 @@ interface ProjectsProps {
 }
 
 export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
-  const [filter, setFilter] = useState<"all" | "ai" | "backend">("all");
+  const [filter, setFilter] = useState<"all" | "fullstack" | "backend">("all");
 
   const visibleProjects =
     filter === "all" ? projects : projects.filter((p) => p.filterGroup === filter);
@@ -25,23 +25,23 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
               Selected Work
             </span>
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
-              Systems &amp; AI Projects
+              Backend &amp; Full-Stack Projects
             </h2>
             <p className="text-sm sm:text-base text-zinc-400 mt-2 max-w-2xl">
-              Production-minded projects spanning autonomous LLM agents, full-stack career tooling, Redis-accelerated backends, and C++ packet inspection.
+              Verified repositories spanning high-throughput Java/Redis services, full-stack Python/React platforms, C++ packet inspection, and local-first apps.
             </p>
           </div>
 
           <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-lg bg-white/[0.03] border border-white/[0.08] self-start md:self-auto">
             {[
               { id: "all", label: "All (4)" },
-              { id: "ai", label: "AI & Agents (2)" },
+              { id: "fullstack", label: "Full-Stack (2)" },
               { id: "backend", label: "Backend & Systems (2)" }
             ].map((tab) => (
               <button
                 key={tab.id}
                 type="button"
-                onClick={() => setFilter(tab.id as "all" | "ai" | "backend")}
+                onClick={() => setFilter(tab.id as "all" | "fullstack" | "backend")}
                 className={`px-3 py-1.5 rounded-md text-xs font-mono whitespace-nowrap transition-colors cursor-pointer ${
                   filter === tab.id
                     ? "bg-[#E50914] text-white"

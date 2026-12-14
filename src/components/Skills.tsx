@@ -14,7 +14,7 @@ export const Skills: React.FC = () => {
             Technical Stack
           </h2>
           <p className="text-sm sm:text-base text-zinc-400 mt-2 max-w-2xl">
-            Focused on LLM agent orchestration, low-latency APIs, relational/cache persistence, and core computer science.
+            Backend frameworks, relational and in-memory persistence, modern React frontends, and core computer science fundamentals.
           </p>
         </div>
 

@@ -3,7 +3,7 @@ export interface Project {
   number: string;
   title: string;
   category: string;
-  filterGroup: "ai" | "backend";
+  filterGroup: "fullstack" | "backend";
   tagline: string;
   description: string;
   metrics: string[];
@@ -15,179 +15,121 @@ export interface Project {
   approach: string;
   challenges: string[];
   learnings: string[];
-  github?: string;
-  repoStatus?: string;
+  github: string;
   liveDemo?: string;
-  type: "tasksaathi" | "careerpilot" | "urlshortener" | "dpi";
+  type: "careerpilot" | "urlshortener" | "dpi" | "taskflow";
 }
 
 export const projects: Project[] = [
   {
-    id: "tasksaathi",
-    number: "01",
-    title: "TaskSaathi",
-    category: "AGENTIC AI / WHATSAPP AUTOMATION",
-    filterGroup: "ai",
-    tagline: "Autonomous Hindi/Hinglish WhatsApp agent that turns casual chat into tracked tasks and follows up without manual triggers.",
-    description:
-      "Spec-driven autonomous task agent integrating WhatsApp Business Cloud webhooks, Groq LLM structured outputs, PostgreSQL state persistence, and APScheduler for proactive reminders and human escalation.",
-    metrics: ["Autonomous Scheduler", "Hindi/Hinglish NLU", "Schema-Validated"],
-    technologies: [
-      "Python",
-      "FastAPI",
-      "WhatsApp Business Cloud API",
-      "Groq LLM API",
-      "PostgreSQL",
-      "APScheduler",
-      "Docker"
-    ],
-    features: [
-      "Hinglish Intent & Entity Extraction: Parses messages like \"bhai, kal tak kar dena\" into structured tasks with assignee, deadline, and priority.",
-      "Autonomous Follow-Up Loop: APScheduler triggers reminders, follows up on overdue work, and escalates without manual intervention.",
-      "Human-in-the-Loop Escalation: Routes tasks to a human reviewer when extraction confidence is low or a deadline is missed twice.",
-      "Stateful Webhook Pipeline: Persists per-user conversation context and task lifecycle transitions in PostgreSQL.",
-      "Resilience & Guardrails: Handles malformed LLM JSON, duplicate webhook deliveries, and ambiguous relative dates via schema validation, retries, and fallbacks.",
-      "Containerized Handover: Packaged with Docker and reproducible setup documentation."
-    ],
-    architectureDiagram: `WhatsApp Webhook ──▶ FastAPI Ingestion (Idempotency Check)
-                          │
-                          ▼
-               Groq LLM (Structured JSON)
-               ├── Valid & High Confidence ──▶ PostgreSQL Task Store
-               └── Malformed / Ambiguous   ──▶ Retry / Human Escalation
-                          │
-                          ▼
-               APScheduler Background Loop
-               ├── Proactive Reminders
-               └── 2x Missed Deadline ──▶ Escalate to Lead`,
-    architectureDetails:
-      "Webhook-driven FastAPI service backed by PostgreSQL for idempotent event tracking and per-user conversation memory, paired with an APScheduler state machine for autonomous reminders and escalation.",
-    problem:
-      "Small operational teams coordinate work over informal Hindi/Hinglish WhatsApp threads where action items get buried, deadlines slip, and nobody manually updates a project board.",
-    approach:
-      "Wrote the specification first—defining inputs, agent actions, escalation thresholds, and evaluation criteria—before implementing structured JSON extraction with strict schema validation and deterministic fallback paths.",
-    challenges: [
-      "Resolving ambiguous Hinglish time expressions ('kal sham', 'parso tak') consistently into ISO timestamps",
-      "Preventing duplicate task creation from retried WhatsApp Business Cloud webhook deliveries",
-      "Recovering gracefully from malformed LLM responses without breaking user conversation state"
-    ],
-    learnings: [
-      "Designing spec-first agent boundaries prevents prompt drift and silent failure modes",
-      "Combining deterministic state machines (APScheduler + PostgreSQL) with probabilistic LLM extraction yields reliable autonomy",
-      "Explicit confidence thresholds and escalation rules are essential for production trust"
-    ],
-    repoStatus: "Private / Active Build",
-    type: "tasksaathi"
-  },
-  {
     id: "careerpilot-ai",
-    number: "02",
+    number: "01",
     title: "CareerPilot AI",
-    category: "FULL-STACK GENAI PLATFORM",
-    filterGroup: "ai",
-    tagline: "LLM-powered career copilot with ATS resume scoring, XYZ bullet rewriting, interview simulation, and application tracking.",
+    category: "FULL-STACK / PYTHON & REACT",
+    filterGroup: "fullstack",
+    tagline: "Full-stack AI career platform with automated ATS resume scoring, AI bullet rewriting, interview simulation, and application tracking.",
     description:
-      "Full-stack generative AI platform built with FastAPI, React, PostgreSQL, and Groq LLM APIs to deliver structured resume diagnostics, bullet rewrites, and end-to-end job pipeline tracking.",
-    metrics: ["0–100 ATS Audit", "JWT + Bcrypt Auth", "Dockerized Stack"],
+      "Architected with FastAPI (REST APIs) and React, integrating Groq LLM APIs with PostgreSQL (SQLAlchemy), stateless JWT/Bcrypt authentication, and Docker containerization.",
+    metrics: ["ATS Scorer + XYZ", "JWT + Bcrypt Auth", "Dockerized Stack"],
     technologies: [
       "Python",
       "FastAPI",
       "React",
       "PostgreSQL",
       "SQLAlchemy",
-      "Groq LLM API",
-      "JWT / Bcrypt",
-      "Docker"
+      "Docker",
+      "REST APIs",
+      "LLM APIs"
     ],
     features: [
-      "Automated ATS Compatibility Scorer: Audits uploaded resumes (0–100) for formatting, section headers, and missing role keywords.",
-      "AI Bullet-Point Rewriter: Transforms passive resume bullets into quantifiable, Google XYZ-style impact statements.",
-      "Interview Question Simulator: Generates role-specific technical and behavioral prompts tailored to the candidate's profile.",
-      "Application Pipeline Tracker: Full-stack Kanban workflow to track target roles, stages, and follow-ups.",
-      "Stateless Auth & Persistence: SQLAlchemy PostgreSQL schema for users, resumes, and pipelines secured with JWT and Bcrypt.",
-      "Containerized & Verified: Docker Compose environment with full REST endpoint coverage tested in Postman."
+      "Full-Stack Architecture: FastAPI REST APIs paired with a responsive React workspace for end-to-end career prep.",
+      "Automated ATS Scorer & Bullet Rewriter: Evaluates resumes and rewrites passive bullets using structured Groq LLM prompts.",
+      "Interactive Interview Simulator: Generates tailored technical and behavioral interview prompts from user resume data.",
+      "PostgreSQL Relational Modeling: SQLAlchemy models managing user accounts, uploaded resumes, and application status pipelines.",
+      "Stateless Auth Security: Secured endpoints and private analysis history with stateless JWT tokens and Bcrypt password hashing.",
+      "Docker & Postman Verified: Containerized backend and database services for local deployment and tested all REST routes in Postman."
     ],
-    architectureDiagram: `React Client ──▶ FastAPI REST Gateway (JWT Auth)
+    architectureDiagram: `React Client ──▶ FastAPI REST APIs (JWT + Bcrypt)
                        │
-                       ├──▶ SQLAlchemy / PostgreSQL (Users, Resumes, Pipeline)
-                       └──▶ Groq LLM Orchestrator
-                            ├── ATS Scoring Rubric
-                            ├── XYZ Bullet Rewriter
-                            └── Interview Simulator`,
+                       ├──▶ PostgreSQL (SQLAlchemy: Users, Resumes, Pipeline)
+                       └──▶ Groq LLM APIs (Structured Prompt Engineering)
+                            ├── ATS Resume Scorer
+                            ├── AI Bullet Rewriter
+                            └── Interview Question Simulator`,
     architectureDetails:
-      "Decoupled React SPA communicating with a FastAPI backend over stateless JWT-authenticated REST APIs, with SQLAlchemy ORM models in PostgreSQL and structured prompt templates targeting Groq inference.",
+      "Decoupled React frontend communicating with FastAPI over stateless JWT-authenticated REST APIs, backed by PostgreSQL (SQLAlchemy) and structured Groq LLM prompt pipelines.",
     problem:
-      "Job seekers get generic, vague feedback from static keyword counters and lack an integrated workspace connecting resume tailoring to active application tracking.",
+      "Job seekers receive generic feedback from basic keyword counters and lack a unified platform connecting resume analysis to interview prep and application tracking.",
     approach:
-      "Engineered structured prompt pipelines around Groq LLM APIs to return typed JSON diagnostics alongside a relational application tracker so feedback maps directly to target jobs.",
+      "Combined structured Groq LLM prompt engineering with relational PostgreSQL pipeline tracking and stateless JWT/Bcrypt security inside Dockerized services.",
     challenges: [
-      "Keeping LLM scoring outputs consistent and parseable across diverse user-uploaded resume layouts",
-      "Isolating user-uploaded documents and pipeline data cleanly via stateless JWT auth middleware",
-      "Coordinating Docker networking between FastAPI, React, and PostgreSQL containers"
+      "Returning consistent, structured diagnostics from LLM inference across diverse uploaded resume formats",
+      "Isolating user-uploaded resumes and analysis history cleanly behind stateless JWT middleware",
+      "Orchestrating FastAPI, React, and PostgreSQL cleanly in Docker containers"
     ],
     learnings: [
-      "Structured prompting with clear rubrics produces dramatically more actionable feedback than open-ended generation",
-      "Clean relational modeling in SQLAlchemy simplifies multi-entity tracking across resumes and applications",
-      "Systematic Postman test collections catch edge-case validation bugs early"
+      "Structured prompt rubrics produce significantly more actionable feedback than open-ended prompts",
+      "Clean relational modeling in SQLAlchemy simplifies multi-entity tracking across users, resumes, and pipelines",
+      "Systematic Postman test collections catch edge-case API validation bugs early"
     ],
     github: "https://github.com/VanshGour/CareerPilot-AI",
     type: "careerpilot"
   },
   {
     id: "url-shortener",
-    number: "03",
+    number: "02",
     title: "Distributed URL Shortener",
-    category: "HIGH-THROUGHPUT BACKEND",
+    category: "HIGH-THROUGHPUT BACKEND / JAVA",
     filterGroup: "backend",
-    tagline: "Sub-20ms p95 redirect engine powered by multi-tier Redis Cache-Aside, atomic Lua rate limiting, and PostgreSQL.",
+    tagline: "High-performance Java & Spring Boot URL shortener achieving sub-20ms p95 redirects with multi-tier Redis Cache-Aside and Lua rate limiting.",
     description:
-      "High-performance URL shortener engineered in Java and Spring Boot, handling 3,000+ req/s in k6 load tests while cutting database query load by 85%+ and reducing p95 redirect latency from 150ms to under 20ms.",
-    metrics: ["<20ms p95 Latency", "3,000+ req/s (k6)", "85%+ DB Load Cut"],
+      "Engineered in Java and Spring Boot with a multi-tier Redis Cache-Aside pattern (cutting DB query load by 85%+), collision-free Base62 PostgreSQL storage, atomic Redis Lua IP rate limiting, and JUnit tests.",
+    metrics: ["<20ms p95 Latency", "85%+ DB Load Cut", "Atomic Lua Limiter"],
     technologies: [
       "Java",
       "Spring Boot",
       "Redis",
       "PostgreSQL",
       "Docker",
-      "JUnit",
-      "k6"
+      "REST APIs",
+      "JUnit"
     ],
     features: [
-      "Multi-Tier Cache-Aside Pattern: Serves hot redirects directly from Redis, cutting PostgreSQL read load by 85%+.",
-      "Sub-20ms p95 Redirects: Reduced tail latency from 150ms to <20ms under 3,000+ req/s synthetic k6 traffic.",
-      "Atomic Redis Lua Rate Limiting: Distributed per-IP sliding/token rate limiter executed atomically inside Redis to prevent race conditions.",
-      "Collision-Free Base62 Encoding: Deterministic short-code generation backed by relational constraints.",
-      "Automated Verification: Covered with JUnit unit and integration tests plus Docker Compose orchestration."
+      "Sub-20ms p95 Redirects: Handled high-throughput redirect traffic with connection pooling and multi-tier Redis Cache-Aside.",
+      "85%+ Database Load Reduction: Served hot URLs straight from Redis, offloading PostgreSQL under heavy read traffic.",
+      "Collision-Free Base62 Schema: Persistent PostgreSQL schema with unique indexing for deterministic short-code mapping.",
+      "Atomic Redis Lua Rate Limiting: Distributed per-IP rate limiting protecting redirect and short-link creation endpoints against abuse.",
+      "JUnit & Docker Ready: Covered with automated JUnit unit and integration tests and packaged with Docker for production deployment."
     ],
-    architectureDiagram: `Client Request ──▶ Spring Boot API
+    architectureDiagram: `Client Request ──▶ Spring Boot REST API
                         │
-                        ├──▶ Redis Lua Script (Atomic IP Rate Limit)
+                        ├──▶ Redis Lua Script (Atomic Per-IP Rate Limit)
                         │
-                        ├──▶ Redis Cache Lookup
-                        │    ├── HIT  ──▶ 302 Redirect (<20ms p95)
-                        │    └── MISS ──▶ PostgreSQL ──▶ Populate Cache`,
+                        ├──▶ Redis Cache-Aside (Connection Pool)
+                        │    ├── HIT  ──▶ Redirect (<20ms p95)
+                        │    └── MISS ──▶ PostgreSQL (Base62 Unique Index) ──▶ Backfill`,
     architectureDetails:
-      "Spring Boot service layer enforcing distributed IP rate limits via atomic Redis Lua scripts, backed by a Cache-Aside read path over Redis and persistent Base62 storage in PostgreSQL.",
+      "Spring Boot API enforcing distributed per-IP rate limits via atomic Redis Lua scripts, backed by a pooled Redis Cache-Aside read layer and collision-free Base62 PostgreSQL persistence.",
     problem:
-      "Naive URL shorteners hit the relational database on every redirect and suffer race conditions in distributed rate limiters under burst load.",
+      "Direct database lookups on every redirect create high tail latency under burst load, while naive application-level rate limiters suffer from race conditions.",
     approach:
-      "Implemented a multi-tier Redis Cache-Aside layer for read-heavy redirects and moved IP rate limiting into single-roundtrip atomic Lua scripts inside Redis, validating throughput with k6.",
+      "Built a pooled multi-tier Redis Cache-Aside path for hot URLs and executed distributed IP rate limiting inside single-roundtrip atomic Redis Lua scripts.",
     challenges: [
-      "Eliminating check-then-act race conditions in concurrent per-IP rate limiting across requests",
-      "Preventing cache-miss storms and guaranteeing collision-free Base62 short code allocation",
-      "Benchmarking realistic tail latency (p95) under sustained 3,000+ req/s load with k6"
+      "Eliminating race conditions in distributed per-IP rate limit counters under concurrent bursts",
+      "Guaranteeing collision-free Base62 short-code generation with unique database indexing",
+      "Tuning Redis connection pooling and Cache-Aside eviction to keep p95 latency under 20ms"
     ],
     learnings: [
-      "Measuring p95/p99 latency with k6 exposes bottlenecks that average latency hides",
-      "Atomic Redis Lua execution cleanly solves distributed counter consistency without heavy application locks",
-      "Cache-Aside dramatically extends relational database headroom for read-skewed workloads"
+      "Atomic Redis Lua execution cleanly solves distributed rate-limit consistency without heavy locks",
+      "Cache-Aside with connection pooling dramatically extends relational database headroom",
+      "Automated JUnit integration tests against containerized Redis/PostgreSQL prevent subtle regressions"
     ],
     github: "https://github.com/VanshGour/url-shortener",
     type: "urlshortener"
   },
   {
     id: "dpi-engine",
-    number: "04",
+    number: "03",
     title: "Deep Packet Inspection Engine",
     category: "SYSTEMS & NETWORKING / C++",
     filterGroup: "backend",
@@ -223,9 +165,9 @@ export const projects: Project[] = [
     architectureDetails:
       "Producer-consumer C++ architecture using bounded thread-safe queues (std::mutex + std::condition_variable) and 5-tuple flow affinity so per-connection state remains thread-local.",
     problem:
-      "Modern traffic is TLS-encrypted, meaning port-based firewalls cannot tell which service a packet belongs to, while single-threaded packet parsing bottlenecks under load.",
+      "Modern traffic is TLS-encrypted, meaning port-based firewalls cannot identify application services, while single-threaded packet parsing bottlenecks under load.",
     approach:
-      "Built a multi-threaded C++ DPI pipeline that partitions packets by 5-tuple hash and parses TLS ClientHello SNI extensions inline to classify and filter flows safely.",
+      "Built a multi-threaded C++ DPI pipeline that partitions packets by 5-tuple hash and parses TLS ClientHello SNI extensions inline to classify and filter flows.",
     challenges: [
       "Safely parsing variable-length Ethernet, IPv4, TCP, and TLS extension offsets from raw byte streams",
       "Maintaining flow affinity across worker threads without introducing global mutex bottlenecks",
@@ -234,10 +176,55 @@ export const projects: Project[] = [
     learnings: [
       "Hands-on mastery of binary protocol framing, network byte order, and TLS handshake anatomy",
       "Flow-sharded concurrency keeps shared mutable state minimal in high-throughput pipelines",
-      "Documenting architecture clearly is as important as the implementation itself"
+      "Documenting system boundaries clearly makes low-level C++ pipelines easy to maintain"
     ],
     github: "https://github.com/VanshGour/Packet_analyzer",
     type: "dpi"
+  },
+  {
+    id: "taskflow",
+    number: "04",
+    title: "TaskFlow Kanban Board",
+    category: "FULL-STACK / TYPESCRIPT & REACT",
+    filterGroup: "fullstack",
+    tagline: "Offline-first real-time task board with deterministic typed reducers, IndexedDB persistence, and multi-tab WebSocket sync.",
+    description:
+      "React and TypeScript Kanban application engineered for instant optimistic state updates, automatic rollback recovery, local IndexedDB persistence, and cross-tab synchronization.",
+    metrics: ["Offline-First", "IndexedDB + WS", "Typed Reducer"],
+    technologies: [
+      "TypeScript",
+      "React",
+      "IndexedDB",
+      "WebSockets",
+      "useReducer",
+      "Accessibility"
+    ],
+    features: [
+      "Typed Reducer State Machine: Deterministic state transitions (ADD_TASK, EDIT_TASK, DELETE_TASK, MOVE_TASK, RESTORE_STATE).",
+      "Offline-First IndexedDB Persistence: Queues mutations locally when offline and reconciles automatically upon reconnection.",
+      "Optimistic UI & Rollback: Updates board columns instantaneously with clean fallback recovery on sync failure.",
+      "Real-Time Multi-Tab Sync: Synchronizes board state cleanly across open browser tabs via WebSockets."
+    ],
+    architectureDiagram: `UI Action ──▶ Typed Reducer (Optimistic State)
+                   │
+                   ├──▶ IndexedDB Local Store (Offline Queue)
+                   └──▶ WebSocket Sync (Multi-Tab Broadcast)`,
+    architectureDetails:
+      "Deterministic TypeScript reducer driving optimistic React updates backed by IndexedDB local storage and WebSocket cross-tab synchronization.",
+    problem:
+      "Browser-based productivity tools often lose edits or stall UI interactions when network connectivity drops or across multiple open tabs.",
+    approach:
+      "Modeled every task mutation as a pure typed reducer action persisted in IndexedDB first, then broadcast asynchronously over WebSockets.",
+    challenges: [
+      "Preventing state drift between queued offline mutations and incoming remote updates",
+      "Ensuring full keyboard and screen-reader accessibility across drag/move workflows"
+    ],
+    learnings: [
+      "Deterministic action logs make optimistic rollback and offline replay straightforward",
+      "Local-first persistence dramatically improves perceived responsiveness"
+    ],
+    github: "https://github.com/VanshGour/TaskFlow",
+    type: "taskflow"
   }
 ];
 
@@ -250,12 +237,6 @@ export interface AdditionalRepo {
 
 export const moreRepositories: AdditionalRepo[] = [
   {
-    name: "TaskFlow",
-    stack: "TypeScript · React · IndexedDB · WebSockets",
-    summary: "Offline-first real-time Kanban board with deterministic reducer state, optimistic updates, and multi-tab sync.",
-    url: "https://github.com/VanshGour/TaskFlow"
-  },
-  {
     name: "UPI Offline Mesh",
     stack: "Java · Spring Boot · Mesh Simulator",
     summary: "Backend & simulator for encrypted offline UPI payment hops settled once a relay node regains 4G connectivity.",
@@ -266,5 +247,11 @@ export const moreRepositories: AdditionalRepo[] = [
     stack: "Java · Algorithms · Data Structures",
     summary: "150+ algorithmic solutions organized by patterns across sliding window, trees, graphs, and dynamic programming.",
     url: "https://github.com/VanshGour/neetcode-submissions"
+  },
+  {
+    name: "CS Fundamentals",
+    stack: "OOP · DBMS · OS · Networks",
+    summary: "Structured reference notes and core computer science implementations built during B.Tech coursework.",
+    url: "https://github.com/VanshGour/CS-Fundamentals"
   }
 ];

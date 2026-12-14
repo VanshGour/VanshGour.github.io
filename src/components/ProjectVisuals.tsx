@@ -1,115 +1,8 @@
 import React, { useState } from "react";
-import { CheckCircle2, AlertTriangle, ArrowRight } from "lucide-react";
+import { ArrowRight, Wifi, WifiOff } from "lucide-react";
 
 /* -------------------------------------------------------------
-   1. TASKSAATHI — HINGLISH TO STRUCTURED JSON INSPECTOR
-------------------------------------------------------------- */
-export const TaskSaathiVisual: React.FC = () => {
-  const samples = [
-    {
-      label: "Task + Deadline",
-      input: '"bhai, kal sham 5 baje tak client deck bhej dena"',
-      json: {
-        task: "Send client deck",
-        assignee: "resolved_user",
-        deadline: "2026-12-08T17:00+05:30",
-        priority: "HIGH",
-        confidence: 0.94,
-        escalate_human: false
-      },
-      status: "SCHEDULED_REMINDER"
-    },
-    {
-      label: "Urgent Bug",
-      input: '"yaar webhook 500 de rha hai, abhi check kr"',
-      json: {
-        task: "Investigate webhook 500 error",
-        assignee: "backend_oncall",
-        deadline: "immediate",
-        priority: "CRITICAL",
-        confidence: 0.91,
-        escalate_human: false
-      },
-      status: "TRACKED_IN_POSTGRES"
-    },
-    {
-      label: "Low Confidence",
-      input: '"dekh lena baad me kuch urgent lag rha"',
-      json: {
-        task: "Unclear action item",
-        assignee: null,
-        deadline: null,
-        priority: "UNKNOWN",
-        confidence: 0.41,
-        escalate_human: true
-      },
-      status: "ESCALATED_TO_HUMAN"
-    }
-  ];
-
-  const [selected, setSelected] = useState(0);
-  const current = samples[selected];
-
-  return (
-    <div className="rounded-xl bg-[#060608] border border-white/[0.08] p-4 sm:p-5 flex flex-col justify-between min-h-[290px]">
-      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-white/[0.07]">
-        <span className="font-mono text-[11px] text-zinc-400 uppercase tracking-wider">
-          WhatsApp NLU &amp; Escalation
-        </span>
-        <div className="flex items-center gap-1">
-          {samples.map((s, idx) => (
-            <button
-              key={s.label}
-              type="button"
-              onClick={() => setSelected(idx)}
-              className={`px-2 py-1 rounded text-[10px] font-mono transition-colors cursor-pointer ${
-                selected === idx
-                  ? "bg-[#E50914] text-white"
-                  : "bg-white/[0.04] text-zinc-400 hover:text-white"
-              }`}
-            >
-              {s.label}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div className="space-y-2.5 my-auto">
-        <div className="p-2.5 rounded-lg bg-white/[0.025] border border-white/[0.06]">
-          <span className="font-mono text-[10px] text-zinc-500 block mb-1">
-            INCOMING WHATSAPP MESSAGE
-          </span>
-          <p className="font-mono text-xs text-white">{current.input}</p>
-        </div>
-
-        <div className="p-3 rounded-lg bg-black/70 border border-white/[0.06] font-mono text-[11px] leading-relaxed overflow-x-auto">
-          <pre className="text-zinc-300">
-            {JSON.stringify(current.json, null, 2)}
-          </pre>
-        </div>
-      </div>
-
-      <div className="pt-3 mt-3 border-t border-white/[0.07] flex items-center justify-between font-mono text-[10px]">
-        <span className="text-zinc-500">SCHEMA: VALIDATED</span>
-        <span
-          className={`inline-flex items-center gap-1 font-medium ${
-            current.json.escalate_human ? "text-amber-400" : "text-emerald-400"
-          }`}
-        >
-          {current.json.escalate_human ? (
-            <AlertTriangle className="w-3 h-3" />
-          ) : (
-            <CheckCircle2 className="w-3 h-3" />
-          )}
-          {current.status}
-        </span>
-      </div>
-    </div>
-  );
-};
-
-/* -------------------------------------------------------------
-   2. CAREERPILOT AI — ATS AUDIT & XYZ BULLET REWRITER
+   1. CAREERPILOT AI — ATS AUDIT & XYZ BULLET REWRITER
 ------------------------------------------------------------- */
 export const CareerPilotVisual: React.FC = () => {
   const [mode, setMode] = useState<"before" | "after">("after");
@@ -166,7 +59,7 @@ export const CareerPilotVisual: React.FC = () => {
           <p className="text-xs text-zinc-200 leading-relaxed">
             {mode === "before"
               ? '"Worked on backend caching with Redis to make the URL shortener faster for users."'
-              : '"Reduced p95 redirect latency from 150ms to <20ms at 3,000+ req/s by implementing a multi-tier Redis Cache-Aside layer, cutting PostgreSQL query load by 85%+."'}
+              : '"Reduced p95 redirect latency to <20ms under high-throughput traffic by implementing a multi-tier Redis Cache-Aside layer with connection pooling, cutting PostgreSQL query load by 85%+."'}
           </p>
         </div>
 
@@ -192,19 +85,19 @@ export const CareerPilotVisual: React.FC = () => {
 };
 
 /* -------------------------------------------------------------
-   3. URL SHORTENER — REDIS CACHE-ASIDE & LUA RATE LIMITER
+   2. URL SHORTENER — REDIS CACHE-ASIDE & LUA RATE LIMITER
 ------------------------------------------------------------- */
 export const UrlShortenerVisual: React.FC = () => {
   const scenarios = {
     hit: {
       label: "Cache HIT",
-      latency: "14ms p95",
+      latency: "<20ms p95",
       badgeClass: "text-emerald-400",
       steps: [
         { node: "Spring Boot API", detail: "GET /r/x9K2m", active: true },
-        { node: "Redis Lua Limiter", detail: "Atomic token check: ALLOW", active: true },
-        { node: "Redis Cache Lookup", detail: "HIT -> return target URL", active: true },
-        { node: "PostgreSQL", detail: "Skipped (0 DB queries)", active: false }
+        { node: "Redis Lua Limiter", detail: "Atomic IP check: ALLOW", active: true },
+        { node: "Redis Cache-Aside", detail: "HIT -> return pooled URL", active: true },
+        { node: "PostgreSQL", detail: "Skipped (85%+ DB load cut)", active: false }
       ]
     },
     miss: {
@@ -213,9 +106,9 @@ export const UrlShortenerVisual: React.FC = () => {
       badgeClass: "text-sky-400",
       steps: [
         { node: "Spring Boot API", detail: "GET /r/b4Q8z", active: true },
-        { node: "Redis Lua Limiter", detail: "Atomic token check: ALLOW", active: true },
-        { node: "Redis Cache Lookup", detail: "MISS -> fallback to DB", active: true },
-        { node: "PostgreSQL", detail: "Base62 row fetch + cache backfill", active: true }
+        { node: "Redis Lua Limiter", detail: "Atomic IP check: ALLOW", active: true },
+        { node: "Redis Cache-Aside", detail: "MISS -> fallback to DB", active: true },
+        { node: "PostgreSQL", detail: "Base62 unique index + backfill", active: true }
       ]
     },
     limited: {
@@ -225,7 +118,7 @@ export const UrlShortenerVisual: React.FC = () => {
       steps: [
         { node: "Spring Boot API", detail: "Burst IP detected", active: true },
         { node: "Redis Lua Limiter", detail: "Atomic script -> HTTP 429", active: true },
-        { node: "Redis Cache Lookup", detail: "Short-circuited", active: false },
+        { node: "Redis Cache-Aside", detail: "Short-circuited", active: false },
         { node: "PostgreSQL", detail: "Protected (0 DB queries)", active: false }
       ]
     }
@@ -275,7 +168,7 @@ export const UrlShortenerVisual: React.FC = () => {
       </div>
 
       <div className="pt-3 mt-3 border-t border-white/[0.07] flex items-center justify-between font-mono text-[10px]">
-        <span className="text-zinc-500">K6 BENCHMARK: 3,000+ REQ/S</span>
+        <span className="text-zinc-500">POOLING + BASE62 + JUNIT</span>
         <span className={current.badgeClass}>LATENCY: {current.latency}</span>
       </div>
     </div>
@@ -283,7 +176,7 @@ export const UrlShortenerVisual: React.FC = () => {
 };
 
 /* -------------------------------------------------------------
-   4. DPI ENGINE — MULTI-THREADED PACKET PIPELINE INSPECTOR
+   3. DPI ENGINE — MULTI-THREADED PACKET PIPELINE INSPECTOR
 ------------------------------------------------------------- */
 export const DpiVisual: React.FC = () => {
   const flows = [
@@ -370,6 +263,89 @@ export const DpiVisual: React.FC = () => {
       <div className="pt-3 mt-3 border-t border-white/[0.07] flex items-center justify-between font-mono text-[10px] text-zinc-500">
         <span>QUEUE: TSQUEUE (MUTEX + CONDVAR)</span>
         <span>LOCK-LOCAL FLOW STATE</span>
+      </div>
+    </div>
+  );
+};
+
+/* -------------------------------------------------------------
+   4. TASKFLOW — OFFLINE-FIRST INDEXEDDB & REDUCER SYNC
+------------------------------------------------------------- */
+export const TaskFlowVisual: React.FC = () => {
+  const [offline, setOffline] = useState(false);
+
+  const actions = offline
+    ? [
+        { type: "MOVE_TASK", payload: "card_14 -> In Progress", state: "QUEUED_IDB" },
+        { type: "ADD_TASK", payload: "Add Redis Lua test", state: "QUEUED_IDB" }
+      ]
+    : [
+        { type: "MOVE_TASK", payload: "card_14 -> In Progress", state: "SYNCED_WS" },
+        { type: "ADD_TASK", payload: "Add Redis Lua test", state: "SYNCED_WS" }
+      ];
+
+  return (
+    <div className="rounded-xl bg-[#060608] border border-white/[0.08] p-4 sm:p-5 flex flex-col justify-between min-h-[290px]">
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-white/[0.07]">
+        <span className="font-mono text-[11px] text-zinc-400 uppercase tracking-wider">
+          Offline-First Reducer Log
+        </span>
+        <div className="flex items-center gap-1">
+          <button
+            type="button"
+            onClick={() => setOffline(false)}
+            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded text-[10px] font-mono transition-colors cursor-pointer ${
+              !offline
+                ? "bg-[#E50914] text-white"
+                : "bg-white/[0.04] text-zinc-400 hover:text-white"
+            }`}
+          >
+            <Wifi className="w-3 h-3" />
+            <span>Online</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setOffline(true)}
+            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded text-[10px] font-mono transition-colors cursor-pointer ${
+              offline
+                ? "bg-[#E50914] text-white"
+                : "bg-white/[0.04] text-zinc-400 hover:text-white"
+            }`}
+          >
+            <WifiOff className="w-3 h-3" />
+            <span>Offline</span>
+          </button>
+        </div>
+      </div>
+
+      <div className="space-y-2.5 my-auto font-mono text-[11px]">
+        {actions.map((act) => (
+          <div
+            key={act.type}
+            className="flex items-center justify-between p-2.5 rounded-lg bg-white/[0.025] border border-white/[0.06]"
+          >
+            <div>
+              <span className="text-white font-semibold block">{act.type}</span>
+              <span className="text-[10px] text-zinc-400">{act.payload}</span>
+            </div>
+            <span
+              className={`px-2 py-0.5 rounded text-[10px] ${
+                offline
+                  ? "bg-amber-500/10 text-amber-400 border border-amber-500/30"
+                  : "bg-emerald-500/10 text-emerald-400 border border-emerald-500/30"
+              }`}
+            >
+              {act.state}
+            </span>
+          </div>
+        ))}
+      </div>
+
+      <div className="pt-3 mt-3 border-t border-white/[0.07] flex items-center justify-between font-mono text-[10px] text-zinc-500">
+        <span>STORE: INDEXEDDB + USEREDUCER</span>
+        <span className={offline ? "text-amber-400" : "text-emerald-400"}>
+          {offline ? "LOCAL OPTIMISTIC MODE" : "MULTI-TAB WS SYNCED"}
+        </span>
       </div>
     </div>
   );

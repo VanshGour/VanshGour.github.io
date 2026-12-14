@@ -11,55 +11,51 @@ export interface SkillCategory {
 
 export const skillCategories: SkillCategory[] = [
   {
-    id: "ai-agents",
+    id: "backend-frameworks",
     number: "01",
-    title: "AI & Agentic Systems",
-    subtitle: "Autonomous workflows, deterministic guardrails, and multilingual prompting.",
+    title: "Backend Frameworks & APIs",
+    subtitle: "High-throughput services, stateless security, and structured API integration.",
     items: [
-      { name: "LLM APIs (Groq)", detail: "Low-latency inference & structured JSON outputs" },
-      { name: "Tool & Function Calling", detail: "Schema validation, retries & fallbacks" },
-      { name: "Scheduled Agent Loops", detail: "APScheduler autonomous follow-ups" },
-      { name: "Human-Escalation Logic", detail: "Confidence thresholds & missed-SLA handoffs" },
-      { name: "Hindi / Hinglish Prompting", detail: "Colloquial chat-to-task entity extraction" }
+      { name: "Spring Boot & Spring Security", detail: "Java microservices, validation & JUnit testing" },
+      { name: "FastAPI", detail: "Async Python REST APIs & Pydantic schemas" },
+      { name: "REST APIs & JWT Auth", detail: "Stateless tokens, Bcrypt hashing & Postman suites" },
+      { name: "LLM APIs (Groq)", detail: "Structured prompt engineering for real-time feedback" }
     ]
   },
   {
-    id: "backend-data",
+    id: "databases-caching",
     number: "02",
-    title: "Backend, APIs & Data",
-    subtitle: "Reliable services, webhook ingestion, caching, and relational modeling.",
+    title: "Databases & In-Memory",
+    subtitle: "Relational schema design, query optimization, and distributed caching.",
     items: [
-      { name: "Python & FastAPI", detail: "Async REST services & Pydantic validation" },
-      { name: "Java & Spring Boot", detail: "High-throughput services & JUnit testing" },
-      { name: "PostgreSQL & SQLAlchemy", detail: "Relational schemas, indexing & transactions" },
-      { name: "Redis", detail: "Multi-tier Cache-Aside & atomic Lua rate limiting" },
-      { name: "WhatsApp Cloud API & Webhooks", detail: "Idempotent ingestion & stateful context" },
-      { name: "JWT Auth & Bcrypt", detail: "Stateless authentication & access control" }
+      { name: "PostgreSQL & SQLAlchemy", detail: "Relational models, unique indexing & constraints" },
+      { name: "Redis", detail: "Multi-tier Cache-Aside & connection pooling" },
+      { name: "Atomic Redis Lua Scripts", detail: "Distributed per-IP rate limiting" },
+      { name: "SQL", detail: "Complex joins, schema design & query tuning" }
     ]
   },
   {
-    id: "frontend",
+    id: "languages-frontend",
     number: "03",
-    title: "Frontend & Web",
-    subtitle: "Clean, responsive interfaces built with modern component patterns.",
+    title: "Languages & Frontend",
+    subtitle: "Core application languages and responsive web interfaces.",
     items: [
-      { name: "React", detail: "Stateful dashboards & interactive UI flows" },
-      { name: "JavaScript & TypeScript", detail: "Typed reducers, async APIs & ES6+" },
-      { name: "Tailwind CSS", detail: "Responsive design systems & layout precision" },
-      { name: "HTML5 & CSS3", detail: "Semantic markup & accessible interfaces" }
+      { name: "Java & Python", detail: "Backend engineering, concurrency & scripting" },
+      { name: "JavaScript, TypeScript & C++", detail: "Full-stack logic & systems programming" },
+      { name: "React & Tailwind CSS", detail: "Component-driven SPAs & responsive layouts" },
+      { name: "HTML5 & CSS3", detail: "Semantic markup & modern styling" }
     ]
   },
   {
-    id: "cs-tooling",
+    id: "devops-cs",
     number: "04",
-    title: "Core CS & Engineering Tooling",
-    subtitle: "Computer science fundamentals paired with daily shipping workflows.",
+    title: "Tools, DevOps & Core CS",
+    subtitle: "Containerized deployments paired with computer science fundamentals.",
     items: [
-      { name: "Data Structures & Algorithms", detail: "150+ LeetCode problems solved" },
-      { name: "Core CS Foundations", detail: "OOP, DBMS, Operating Systems & Computer Networks" },
-      { name: "Docker & Compose", detail: "Containerized multi-service environments" },
+      { name: "Docker & Compose", detail: "Multi-service local & production containers" },
       { name: "Git, GitHub, Postman & Maven", detail: "Version control, API verification & builds" },
-      { name: "AI-Assisted Engineering", detail: "Spec-first workflows with Claude Code & Cursor" }
+      { name: "Data Structures & Algorithms", detail: "150+ LeetCode problems solved" },
+      { name: "Core CS Concepts", detail: "OOP, DBMS, Computer Networks & Operating Systems" }
     ]
   }
 ];

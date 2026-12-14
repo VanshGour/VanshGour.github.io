@@ -1,13 +1,13 @@
 import React, { useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import type { Project } from "../data/projects";
-import { X, CheckCircle2, AlertCircle, Lightbulb, Layers, Cpu, ShieldAlert, Lock } from "lucide-react";
+import { X, CheckCircle2, AlertCircle, Lightbulb, Layers, Cpu, ShieldAlert } from "lucide-react";
 import { GithubIcon } from "./Icons";
 import {
-  TaskSaathiVisual,
   CareerPilotVisual,
   UrlShortenerVisual,
-  DpiVisual
+  DpiVisual,
+  TaskFlowVisual
 } from "./ProjectVisuals";
 
 interface ProjectModalProps {
@@ -36,14 +36,14 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
 
   const renderVisual = (type: Project["type"]) => {
     switch (type) {
-      case "tasksaathi":
-        return <TaskSaathiVisual />;
       case "careerpilot":
         return <CareerPilotVisual />;
       case "urlshortener":
         return <UrlShortenerVisual />;
       case "dpi":
         return <DpiVisual />;
+      case "taskflow":
+        return <TaskFlowVisual />;
       default:
         return null;
     }
@@ -213,22 +213,15 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
 
             {/* Modal Footer */}
             <div className="pt-5 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
-              {project.github ? (
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#E50914] hover:bg-[#c80812] text-white text-xs font-medium transition-colors"
-                >
-                  <GithubIcon className="w-4 h-4" />
-                  <span>View GitHub Repository</span>
-                </a>
-              ) : (
-                <span className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white/[0.03] border border-white/[0.08] text-xs font-mono text-zinc-400">
-                  <Lock className="w-3.5 h-3.5" />
-                  <span>{project.repoStatus || "Private Repository"}</span>
-                </span>
-              )}
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#E50914] hover:bg-[#c80812] text-white text-xs font-medium transition-colors"
+              >
+                <GithubIcon className="w-4 h-4" />
+                <span>View GitHub Repository</span>
+              </a>
 
               <button
                 type="button"
