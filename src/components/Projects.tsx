@@ -28,15 +28,15 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
               Backend &amp; Full-Stack Projects
             </h2>
             <p className="text-sm sm:text-base text-[#57534E] mt-2 max-w-2xl">
-              Verified repositories spanning high-throughput Java &amp; Redis backends, full-stack Python &amp; React platforms, C++ packet inspection, and offline-first apps.
+              Verified repositories spanning high-throughput Java &amp; Redis backends, full-stack AI systems, local Hybrid RAG, and MCP security infrastructure.
             </p>
           </div>
 
-          <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-full bg-white border border-[#E7E1D8] self-start md:self-auto shadow-xs">
+          <div className="inline-flex flex-wrap md:flex-nowrap shrink-0 items-center gap-1 p-1 rounded-full bg-white border border-[#E7E1D8] self-start md:self-auto shadow-xs">
             {[
               { id: "all", label: "All (4)" },
-              { id: "fullstack", label: "Full-Stack (2)" },
-              { id: "backend", label: "Backend & Systems (2)" }
+              { id: "fullstack", label: "Full-Stack & AI (2)" },
+              { id: "backend", label: "Backend & Infra (2)" }
             ].map((tab) => (
               <button
                 key={tab.id}

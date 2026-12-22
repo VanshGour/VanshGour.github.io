@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { ArrowRight, Wifi, WifiOff } from "lucide-react";
+import { ShieldCheck, ShieldAlert, CheckCircle2 } from "lucide-react";
 
 /* -------------------------------------------------------------
    1. CAREERPILOT AI — ATS AUDIT & XYZ BULLET REWRITER
@@ -176,176 +176,181 @@ export const UrlShortenerVisual: React.FC = () => {
 };
 
 /* -------------------------------------------------------------
-   3. DPI ENGINE — MULTI-THREADED PACKET PIPELINE INSPECTOR
+   3. LEARNMATE — HYBRID RAG (BM25 + VECTOR RRF) & SM-2 TUTOR
 ------------------------------------------------------------- */
-export const DpiVisual: React.FC = () => {
-  const flows = [
-    {
-      label: "TLS (Allowed)",
-      tuple: "192.168.1.14:51842 -> 142.250.190.46:443",
-      sni: "github.com",
-      worker: "FastPath #2 (hash % 4)",
-      verdict: "FORWARD"
-    },
-    {
-      label: "TLS (Blocked)",
-      tuple: "192.168.1.14:51910 -> 104.244.42.65:443",
-      sni: "blocked-social.example",
-      worker: "FastPath #1 (hash % 4)",
-      verdict: "DROP"
-    },
-    {
-      label: "DNS Query",
-      tuple: "192.168.1.14:60211 -> 8.8.8.8:53",
-      sni: "N/A (UDP Payload)",
-      worker: "FastPath #0 (hash % 4)",
-      verdict: "FORWARD"
-    }
-  ];
-
-  const [idx, setIdx] = useState(0);
-  const flow = flows[idx];
+export const LearnMateVisual: React.FC = () => {
+  const [tab, setTab] = useState<"rag" | "sm2">("rag");
 
   return (
     <div className="rounded-2xl bg-[#F7F4EF] border border-[#E7E1D8] p-4 sm:p-5 flex flex-col justify-between min-h-[280px]">
       <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-[#E7E1D8]">
         <span className="font-mono text-[11px] text-[#57534E] uppercase tracking-wider">
-          C++ DPI Pipeline Trace
+          Hybrid RAG &amp; SM-2 Engine
         </span>
         <div className="flex items-center gap-1">
-          {flows.map((f, i) => (
-            <button
-              key={f.label}
-              type="button"
-              onClick={() => setIdx(i)}
-              className={`px-2.5 py-1 rounded-full text-[10px] font-mono transition-colors cursor-pointer ${
-                idx === i
-                  ? "bg-[#EA580C] text-white"
-                  : "bg-white border border-[#E7E1D8] text-[#57534E] hover:text-[#141210]"
-              }`}
-            >
-              {f.label}
-            </button>
-          ))}
+          <button
+            type="button"
+            onClick={() => setTab("rag")}
+            className={`px-2.5 py-1 rounded-full text-[10px] font-mono transition-colors cursor-pointer ${
+              tab === "rag"
+                ? "bg-[#EA580C] text-white"
+                : "bg-white border border-[#E7E1D8] text-[#57534E] hover:text-[#141210]"
+            }`}
+          >
+            Hybrid RAG (RRF)
+          </button>
+          <button
+            type="button"
+            onClick={() => setTab("sm2")}
+            className={`px-2.5 py-1 rounded-full text-[10px] font-mono transition-colors cursor-pointer ${
+              tab === "sm2"
+                ? "bg-[#EA580C] text-white"
+                : "bg-white border border-[#E7E1D8] text-[#57534E] hover:text-[#141210]"
+            }`}
+          >
+            SM-2 Scheduler
+          </button>
         </div>
       </div>
 
-      <div className="space-y-2.5 my-auto font-mono text-[11px]">
-        <div className="p-2.5 rounded-xl bg-white border border-[#E7E1D8]">
-          <span className="text-[10px] text-[#78716C] block">5-TUPLE FLOW</span>
-          <span className="text-[#141210] font-medium">{flow.tuple}</span>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-1.5 text-[10px] text-[#57534E]">
-          <span className="px-2 py-1 rounded-md bg-white border border-[#E7E1D8]">Reader</span>
-          <ArrowRight className="w-3 h-3 text-[#A8A29E]" />
-          <span className="px-2 py-1 rounded-md bg-white border border-[#E7E1D8]">LB Hash</span>
-          <ArrowRight className="w-3 h-3 text-[#A8A29E]" />
-          <span className="px-2 py-1 rounded-md bg-white border border-[#E7E1D8] text-[#141210] font-semibold">
-            {flow.worker}
-          </span>
-        </div>
-
-        <div className="grid grid-cols-2 gap-2">
-          <div className="p-2.5 rounded-xl bg-white border border-[#E7E1D8]">
-            <span className="text-[10px] text-[#78716C] block">TLS SNI / PARSE</span>
-            <span className="text-[#141210]">{flow.sni}</span>
+      {tab === "rag" ? (
+        <div className="space-y-2.5 my-auto font-mono text-[11px]">
+          <div className="p-3 rounded-xl bg-white border border-[#E7E1D8]">
+            <div className="flex items-center justify-between text-[10px] text-[#78716C] mb-1">
+              <span>RETRIEVAL PIPELINE (567 CHUNKS)</span>
+              <span className="text-emerald-700 font-semibold">100% TOP-3 HIT</span>
+            </div>
+            <p className="text-xs text-[#141210] font-semibold">
+              BM25 Lexical + 128d Cosine ──▶ RRF Fusion
+            </p>
           </div>
-          <div className="p-2.5 rounded-xl bg-white border border-[#E7E1D8]">
-            <span className="text-[10px] text-[#78716C] block">POLICY ACTION</span>
-            <span className={flow.verdict === "DROP" ? "text-[#C2410C] font-bold" : "text-emerald-700 font-bold"}>
-              {flow.verdict}
+
+          <div className="grid grid-cols-2 gap-2">
+            <div className="p-2.5 rounded-xl bg-white border border-[#E7E1D8]">
+              <span className="text-[10px] text-[#78716C] block">COLD SEARCH</span>
+              <span className="text-[#57534E] font-semibold">1,347.03 ms</span>
+            </div>
+            <div className="p-2.5 rounded-xl bg-white border border-[#E7E1D8]">
+              <span className="text-[10px] text-[#78716C] block">REDIS CACHE-ASIDE</span>
+              <span className="text-emerald-700 font-bold">8.18 ms (164.7x)</span>
+            </div>
+          </div>
+        </div>
+      ) : (
+        <div className="space-y-2.5 my-auto font-mono text-[11px]">
+          <div className="p-3 rounded-xl bg-white border border-[#E7E1D8]">
+            <span className="text-[10px] text-[#78716C] block mb-1">
+              ACTIVE RECALL: &quot;Explain B+ Tree Split&quot;
             </span>
+            <p className="text-xs text-[#141210]">
+              Grade: <strong className="text-emerald-700">4 (Good)</strong> · Ease: 2.50 · Next: 6 days
+            </p>
+          </div>
+          <div className="grid grid-cols-2 gap-2">
+            <div className="p-2.5 rounded-xl bg-white border border-[#E7E1D8]">
+              <span className="text-[10px] text-[#78716C] block">TOPIC ROLLUP</span>
+              <span className="text-[#141210] font-semibold">DBMS: 84% Mastery</span>
+            </div>
+            <div className="p-2.5 rounded-xl bg-white border border-[#E7E1D8]">
+              <span className="text-[10px] text-[#78716C] block">INFERENCE MODE</span>
+              <span className="text-[#EA580C] font-semibold">Ollama Local</span>
+            </div>
           </div>
         </div>
-      </div>
+      )}
 
       <div className="pt-3 mt-3 border-t border-[#E7E1D8] flex items-center justify-between font-mono text-[10px] text-[#78716C]">
-        <span>QUEUE: TSQUEUE (MUTEX + CONDVAR)</span>
-        <span>LOCK-LOCAL FLOW STATE</span>
+        <span>CORPUS: 10.14 MS/DOC</span>
+        <span>PRIVACY-FIRST LOCAL STORE</span>
       </div>
     </div>
   );
 };
 
 /* -------------------------------------------------------------
-   4. TASKFLOW — OFFLINE-FIRST INDEXEDDB & REDUCER SYNC
+   4. MCP HITL SECURITY GATEWAY — POLICY & TOCTOU INSPECTOR
 ------------------------------------------------------------- */
-export const TaskFlowVisual: React.FC = () => {
-  const [offline, setOffline] = useState(false);
+export const McpGatewayVisual: React.FC = () => {
+  const scenarios = {
+    low: {
+      label: "LOW Risk",
+      tool: "fs.read_file({ path: 'README.md' })",
+      decision: "ALLOW",
+      detail: "Schema + SHA-256 digest validated · Auto-executed",
+      metric: "1.44 ms mean (3.88 ms p95)",
+      tone: "text-emerald-700"
+    },
+    high: {
+      label: "HIGH (HITL)",
+      tool: "github.merge_pr({ repo: 'api', pr: 42 })",
+      decision: "REQUIRE_APPROVAL",
+      detail: "Pushed via WebSocket (JWT) · HMAC-SHA256 verified",
+      metric: "Hash-chained audit entry #1042",
+      tone: "text-[#EA580C]"
+    },
+    toctou: {
+      label: "TOCTOU Tamper",
+      tool: "db.query({ sql: 'DROP TABLE users;' })",
+      decision: "DENY",
+      detail: "SQL mutation guard + SHA-256 argument mismatch blocked",
+      metric: "Execution aborted · Logged",
+      tone: "text-[#C2410C]"
+    }
+  };
 
-  const actions = offline
-    ? [
-        { type: "MOVE_TASK", payload: "card_14 -> In Progress", state: "QUEUED_IDB" },
-        { type: "ADD_TASK", payload: "Add Redis Lua test", state: "QUEUED_IDB" }
-      ]
-    : [
-        { type: "MOVE_TASK", payload: "card_14 -> In Progress", state: "SYNCED_WS" },
-        { type: "ADD_TASK", payload: "Add Redis Lua test", state: "SYNCED_WS" }
-      ];
+  const [mode, setMode] = useState<"low" | "high" | "toctou">("high");
+  const cur = scenarios[mode];
 
   return (
     <div className="rounded-2xl bg-[#F7F4EF] border border-[#E7E1D8] p-4 sm:p-5 flex flex-col justify-between min-h-[280px]">
       <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-[#E7E1D8]">
         <span className="font-mono text-[11px] text-[#57534E] uppercase tracking-wider">
-          Offline-First Reducer Log
+          MCP Policy &amp; HITL Gate
         </span>
         <div className="flex items-center gap-1">
-          <button
-            type="button"
-            onClick={() => setOffline(false)}
-            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-mono transition-colors cursor-pointer ${
-              !offline
-                ? "bg-[#EA580C] text-white"
-                : "bg-white border border-[#E7E1D8] text-[#57534E] hover:text-[#141210]"
-            }`}
-          >
-            <Wifi className="w-3 h-3" />
-            <span>Online</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setOffline(true)}
-            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-mono transition-colors cursor-pointer ${
-              offline
-                ? "bg-[#EA580C] text-white"
-                : "bg-white border border-[#E7E1D8] text-[#57534E] hover:text-[#141210]"
-            }`}
-          >
-            <WifiOff className="w-3 h-3" />
-            <span>Offline</span>
-          </button>
+          {(["low", "high", "toctou"] as const).map((key) => (
+            <button
+              key={key}
+              type="button"
+              onClick={() => setMode(key)}
+              className={`px-2.5 py-1 rounded-full text-[10px] font-mono transition-colors cursor-pointer ${
+                mode === key
+                  ? "bg-[#EA580C] text-white"
+                  : "bg-white border border-[#E7E1D8] text-[#57534E] hover:text-[#141210]"
+              }`}
+            >
+              {scenarios[key].label}
+            </button>
+          ))}
         </div>
       </div>
 
       <div className="space-y-2.5 my-auto font-mono text-[11px]">
-        {actions.map((act) => (
-          <div
-            key={act.type}
-            className="flex items-center justify-between p-3 rounded-xl bg-white border border-[#E7E1D8]"
-          >
-            <div>
-              <span className="text-[#141210] font-semibold block">{act.type}</span>
-              <span className="text-[10px] text-[#57534E]">{act.payload}</span>
-            </div>
-            <span
-              className={`px-2.5 py-0.5 rounded-full text-[10px] font-medium ${
-                offline
-                  ? "bg-amber-50 text-amber-800 border border-amber-200"
-                  : "bg-emerald-50 text-emerald-800 border border-emerald-200"
-              }`}
-            >
-              {act.state}
+        <div className="p-3 rounded-xl bg-white border border-[#E7E1D8]">
+          <span className="text-[10px] text-[#78716C] block mb-1">MCP TOOLS/CALL PAYLOAD</span>
+          <span className="text-[#141210] font-medium break-all">{cur.tool}</span>
+        </div>
+
+        <div className="p-3 rounded-xl bg-white border border-[#E7E1D8]">
+          <div className="flex items-center justify-between mb-1">
+            <span className={`inline-flex items-center gap-1.5 font-bold ${cur.tone}`}>
+              {mode === "toctou" ? (
+                <ShieldAlert className="w-3.5 h-3.5" />
+              ) : mode === "high" ? (
+                <ShieldCheck className="w-3.5 h-3.5" />
+              ) : (
+                <CheckCircle2 className="w-3.5 h-3.5" />
+              )}
+              {cur.decision}
             </span>
           </div>
-        ))}
+          <p className="text-[10px] text-[#57534E]">{cur.detail}</p>
+        </div>
       </div>
 
       <div className="pt-3 mt-3 border-t border-[#E7E1D8] flex items-center justify-between font-mono text-[10px] text-[#78716C]">
-        <span>STORE: INDEXEDDB + USEREDUCER</span>
-        <span className={offline ? "text-amber-700 font-semibold" : "text-emerald-700 font-semibold"}>
-          {offline ? "LOCAL OPTIMISTIC MODE" : "MULTI-TAB WS SYNCED"}
-        </span>
+        <span>AUDIT CHAIN: 36.86 MS (1K+)</span>
+        <span className={`${cur.tone} font-semibold`}>{cur.metric}</span>
       </div>
     </div>
   );

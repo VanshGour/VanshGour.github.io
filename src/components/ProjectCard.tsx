@@ -1,13 +1,13 @@
 import React from "react";
 import { motion } from "framer-motion";
 import type { Project } from "../data/projects";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, ExternalLink } from "lucide-react";
 import { GithubIcon } from "./Icons";
 import {
   CareerPilotVisual,
   UrlShortenerVisual,
-  DpiVisual,
-  TaskFlowVisual
+  LearnMateVisual,
+  McpGatewayVisual
 } from "./ProjectVisuals";
 
 interface ProjectCardProps {
@@ -23,10 +23,10 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect, ind
         return <CareerPilotVisual />;
       case "urlshortener":
         return <UrlShortenerVisual />;
-      case "dpi":
-        return <DpiVisual />;
-      case "taskflow":
-        return <TaskFlowVisual />;
+      case "learnmate":
+        return <LearnMateVisual />;
+      case "mcpgateway":
+        return <McpGatewayVisual />;
       default:
         return null;
     }
@@ -34,10 +34,9 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect, ind
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.35, delay: index * 0.06 }}
+      initial={{ opacity: 0, y: 14 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.3, delay: index * 0.05 }}
       className="editorial-card editorial-card-hover rounded-3xl p-6 sm:p-8 flex flex-col justify-between"
     >
       <div>
@@ -90,7 +89,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect, ind
       </div>
 
       {/* Card Footer */}
-      <div className="pt-4 border-t border-[#E7E1D8] flex items-center justify-between gap-3">
+      <div className="pt-4 border-t border-[#E7E1D8] flex flex-wrap items-center justify-between gap-3">
         <button
           type="button"
           onClick={() => onSelect(project)}
@@ -100,15 +99,29 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect, ind
           <ArrowUpRight className="w-4 h-4 text-[#EA580C] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
         </button>
 
-        <a
-          href={project.github}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F4F1EC] hover:bg-[#141210] text-[#141210] hover:text-white text-xs font-mono transition-colors"
-        >
-          <GithubIcon className="w-3.5 h-3.5" />
-          <span>Code</span>
-        </a>
+        <div className="flex items-center gap-2">
+          {project.liveDemo && (
+            <a
+              href={project.liveDemo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FFF4ED] hover:bg-[#EA580C] border border-[#FED7AA] text-[#C2410C] hover:text-white text-xs font-mono transition-colors"
+            >
+              <ExternalLink className="w-3 h-3" />
+              <span>Live</span>
+            </a>
+          )}
+
+          <a
+            href={project.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F4F1EC] hover:bg-[#141210] text-[#141210] hover:text-white text-xs font-mono transition-colors"
+          >
+            <GithubIcon className="w-3.5 h-3.5" />
+            <span>Code</span>
+          </a>
+        </div>
       </div>
     </motion.article>
   );

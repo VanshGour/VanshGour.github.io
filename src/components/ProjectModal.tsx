@@ -1,13 +1,13 @@
 import React, { useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import type { Project } from "../data/projects";
-import { X, CheckCircle2, AlertCircle, Lightbulb, Layers, Cpu, ShieldAlert } from "lucide-react";
+import { X, CheckCircle2, AlertCircle, Lightbulb, Layers, Cpu, ShieldAlert, ExternalLink } from "lucide-react";
 import { GithubIcon } from "./Icons";
 import {
   CareerPilotVisual,
   UrlShortenerVisual,
-  DpiVisual,
-  TaskFlowVisual
+  LearnMateVisual,
+  McpGatewayVisual
 } from "./ProjectVisuals";
 
 interface ProjectModalProps {
@@ -40,10 +40,10 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
         return <CareerPilotVisual />;
       case "urlshortener":
         return <UrlShortenerVisual />;
-      case "dpi":
-        return <DpiVisual />;
-      case "taskflow":
-        return <TaskFlowVisual />;
+      case "learnmate":
+        return <LearnMateVisual />;
+      case "mcpgateway":
+        return <McpGatewayVisual />;
       default:
         return null;
     }
@@ -213,15 +213,29 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
 
             {/* Modal Footer */}
             <div className="pt-5 border-t border-[#E7E1D8] flex flex-wrap items-center justify-between gap-3">
-              <a
-                href={project.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#EA580C] hover:bg-[#C2410C] text-white text-xs font-semibold transition-colors"
-              >
-                <GithubIcon className="w-4 h-4" />
-                <span>View GitHub Repository</span>
-              </a>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#EA580C] hover:bg-[#C2410C] text-white text-xs font-semibold transition-colors"
+                >
+                  <GithubIcon className="w-4 h-4" />
+                  <span>View GitHub Repository</span>
+                </a>
+
+                {project.liveDemo && (
+                  <a
+                    href={project.liveDemo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#141210] hover:bg-[#292524] text-white text-xs font-semibold transition-colors"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5" />
+                    <span>Live Demo</span>
+                  </a>
+                )}
+              </div>
 
               <button
                 type="button"

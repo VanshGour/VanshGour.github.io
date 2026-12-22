@@ -17,7 +17,7 @@ export interface Project {
   learnings: string[];
   github: string;
   liveDemo?: string;
-  type: "careerpilot" | "urlshortener" | "dpi" | "taskflow";
+  type: "careerpilot" | "urlshortener" | "learnmate" | "mcpgateway";
 }
 
 export const projects: Project[] = [
@@ -128,103 +128,117 @@ export const projects: Project[] = [
     type: "urlshortener"
   },
   {
-    id: "dpi-engine",
+    id: "learnmate-ai-tutor",
     number: "03",
-    title: "Deep Packet Inspection Engine",
-    category: "SYSTEMS & NETWORKING / C++",
-    filterGroup: "backend",
-    tagline: "Multi-threaded C++ packet inspection pipeline with 5-tuple flow hashing, TLS SNI extraction, and rule filtering.",
+    title: "LearnMate — Personalized AI Tutor",
+    category: "FULL-STACK & AI / HYBRID RAG",
+    filterGroup: "fullstack",
+    tagline: "Privacy-first Personalized Local AI Tutor with Hybrid RAG (BM25 + Dense Vector RRF), Ollama local inference, and SM-2 spaced repetition.",
     description:
-      "Systems-level DPI engine parsing raw network frames across a multi-threaded Reader → Load Balancer → Fast Path → Output Writer pipeline to classify encrypted traffic via TLS ClientHello SNI inspection.",
-    metrics: ["Multi-Threaded C++", "5-Tuple Flow Hash", "TLS SNI Inspection"],
+      "Built with FastAPI, React, TypeScript, SQLite/SQLAlchemy, and Redis Cache-Aside—combining multi-modal study ingestion, BM25 + 128d vector RRF retrieval (100% top-3 topic relevance, 8.18ms cached search), and SM-2 spaced repetition.",
+    metrics: ["8.18ms Cached Search", "100% Top-3 RAG Hit", "SM-2 + Local Ollama"],
     technologies: [
-      "C++",
-      "Multithreading",
-      "PCAP Parsing",
-      "TLS SNI Extraction",
-      "TCP/IP Stack",
-      "Mutex & CondVar Queues"
+      "Python 3.11",
+      "FastAPI",
+      "React 18",
+      "TypeScript",
+      "SQLAlchemy",
+      "Redis",
+      "Ollama",
+      "pytest"
     ],
     features: [
-      "Pipeline Concurrency Model: Dedicated Reader, Load Balancer, Fast Path workers, and Output Writer connected via thread-safe TSQueues.",
-      "Consistent 5-Tuple Hashing: Pins bidirectional TCP/UDP flows to deterministic worker threads without cross-thread lock contention.",
-      "TLS ClientHello SNI Parsing: Inspects binary TLS handshake extensions to identify target hostnames without decrypting payloads.",
-      "Rule-Based Filtering Engine: Evaluates flow classifications against policy rules to forward or drop packets.",
-      "Protocol Dissection: Decodes Ethernet, IPv4, TCP, and UDP headers cleanly from raw byte buffers."
+      "Hybrid RAG Retrieval Engine: Fuses BM25 lexical search and dense cosine embeddings via Reciprocal Rank Fusion (RRF) with 100% top-3 relevance across 8 topic suites.",
+      "Redis Cache-Aside Acceleration: Cut API search latency from 1347.03 ms cold to 8.18 ms cached (164.7x speedup) with TTL fallback.",
+      "SM-2 Spaced Repetition & Syllabus Tree: SuperMemo-2 scheduling paired with recursive adjacency-list syllabus topics and bottom-up mastery rollup.",
+      "Multi-Modal Ingestion: Chunks PDFs, URLs, raw text, and images locally via overlapping text splitters.",
+      "Local-First Inference: Auto-detects Ollama (Llama 3.1 / Qwen / Vision) with OpenAI-compatible and deterministic offline fallbacks.",
+      "Tested & Deployed: Covered by pytest suites, GitHub Actions CI, Docker Compose, and live Vercel deployment."
     ],
-    architectureDiagram: `PCAP Reader ──▶ Load Balancer (5-Tuple Hash)
-                     │
-         ┌───────────┼───────────┐
-         ▼           ▼           ▼
-   Fast Path 0  Fast Path 1  Fast Path N
-   [IP/TCP Parse + TLS ClientHello SNI + Rules]
-         │           │           │
-         └───────────┼───────────┘
-                     ▼
-               Output Writer (Forward / Drop)`,
+    architectureDiagram: `React + TS UI ──▶ FastAPI REST API ──▶ Redis Cache-Aside (8.18ms hit)
+                       │
+                       ├──▶ Multi-Modal Ingestion (PDF, URL, Text, Image) ──▶ SQLite
+                       ├──▶ Hybrid RAG (BM25 + Dense Cosine + RRF)
+                       ├──▶ Local LLM Client (Ollama / OpenAI / Fallback)
+                       └──▶ SM-2 Spaced Repetition + Bottom-Up Mastery Tree`,
     architectureDetails:
-      "Producer-consumer C++ architecture using bounded thread-safe queues (std::mutex + std::condition_variable) and 5-tuple flow affinity so per-connection state remains thread-local.",
+      "FastAPI service orchestrating local multi-modal ingestion into SQLite (SQLAlchemy 2), fused BM25 + dense embedding retrieval via RRF, Redis Cache-Aside acceleration, and SM-2 mastery scheduling.",
     problem:
-      "Modern traffic is TLS-encrypted, meaning port-based firewalls cannot identify application services, while single-threaded packet parsing bottlenecks under load.",
+      "Generic cloud chatbots hallucinate outside syllabus context, leak personal study notes, and fail to track long-term memory retention across topics.",
     approach:
-      "Built a multi-threaded C++ DPI pipeline that partitions packets by 5-tuple hash and parses TLS ClientHello SNI extensions inline to classify and filter flows.",
+      "Combined local Hybrid RAG (BM25 + dense cosine + RRF) with a hierarchical SM-2 spaced repetition engine and local Ollama inference, keeping notes private and latency low via Redis caching.",
     challenges: [
-      "Safely parsing variable-length Ethernet, IPv4, TCP, and TLS extension offsets from raw byte streams",
-      "Maintaining flow affinity across worker threads without introducing global mutex bottlenecks",
-      "Coordinating clean shutdown and queue draining across concurrent pipeline stages"
+      "Balancing lexical exact-match terms (definitions, formulas) with semantic similarity via RRF tuning",
+      "Propagating bottom-up mastery percentages cleanly across nested adjacency-list syllabus nodes",
+      "Keeping the system functional offline even when local Ollama models aren't running"
     ],
     learnings: [
-      "Hands-on mastery of binary protocol framing, network byte order, and TLS handshake anatomy",
-      "Flow-sharded concurrency keeps shared mutable state minimal in high-throughput pipelines",
-      "Documenting system boundaries clearly makes low-level C++ pipelines easy to maintain"
+      "Benchmarking retrieval quality (100% top-3 hit rate) and cold vs cached latency (164.7x) validates architectural choices quantitatively",
+      "Hybrid BM25 + dense vector RRF outperforms single-retriever RAG on technical study material",
+      "Deterministic fallback paths make local AI applications resilient across diverse developer setups"
     ],
-    github: "https://github.com/VanshGour/Packet_analyzer",
-    type: "dpi"
+    github: "https://github.com/VanshGour/learnmate-local-ai-tutor",
+    liveDemo: "https://learnmate-local-ai-tutor.vercel.app",
+    type: "learnmate"
   },
   {
-    id: "taskflow",
+    id: "mcp-security-gateway",
     number: "04",
-    title: "TaskFlow Kanban Board",
-    category: "FULL-STACK / TYPESCRIPT & REACT",
-    filterGroup: "fullstack",
-    tagline: "Offline-first real-time task board with deterministic typed reducers, IndexedDB persistence, and multi-tab WebSocket sync.",
+    title: "MCP HITL Security Gateway",
+    category: "AI INFRASTRUCTURE & SECURITY / MCP",
+    filterGroup: "backend",
+    tagline: "Policy-enforced Model Context Protocol (MCP) server with JWT-authenticated Human-in-the-Loop approvals, HMAC-SHA256 TOCTOU defense, and hash-chained audit logs.",
     description:
-      "React and TypeScript Kanban application engineered for instant optimistic state updates, automatic rollback recovery, local IndexedDB persistence, and cross-tab synchronization.",
-    metrics: ["Offline-First", "IndexedDB + WS", "Typed Reducer"],
+      "Production-grade MCP Server & Security Control Plane built with the official MCP SDK, FastAPI, WebSockets, PyJWT, and Redis—evaluating tool risk in 3.88ms p95 and preventing TOCTOU argument tampering.",
+    metrics: ["3.88ms p95 Policy", "HMAC-SHA256 TOCTOU", "SHA-256 Audit Chain"],
     technologies: [
-      "TypeScript",
-      "React",
-      "IndexedDB",
+      "Python 3.11",
+      "MCP SDK",
+      "FastAPI",
       "WebSockets",
-      "useReducer",
-      "Accessibility"
+      "PyJWT",
+      "Redis",
+      "React 18",
+      "pytest"
     ],
     features: [
-      "Typed Reducer State Machine: Deterministic state transitions (ADD_TASK, EDIT_TASK, DELETE_TASK, MOVE_TASK, RESTORE_STATE).",
-      "Offline-First IndexedDB Persistence: Queues mutations locally when offline and reconciles automatically upon reconnection.",
-      "Optimistic UI & Rollback: Updates board columns instantaneously with clean fallback recovery on sync failure.",
-      "Real-Time Multi-Tab Sync: Synchronizes board state cleanly across open browser tabs via WebSockets."
+      "Real MCP Protocol Control Plane: Intercepts stdio and API `tools/call` requests from Claude, Cursor, or Antigravity hosts via official MCPServer SDK.",
+      "Declarative + AST/Regex Policy Engine: Evaluates LOW / HIGH / CRITICAL risk in 1.44ms mean (3.88ms p95) with SQL mutation, path-traversal, and shell guards.",
+      "Cryptographic TOCTOU Protection: Verifies single-use, TTL-bound HMAC-SHA256 approval tokens and canonical SHA-256 argument hash matches before execution.",
+      "Live WebSocket Reviewer Console: Pushes approval prompts in real time (108.76ms mean broadcast across 50 clients) to JWT-authenticated reviewers.",
+      "Tamper-Evident Audit Chain: Records every tool decision in a verifiable SHA-256 hash-chained audit log (1,000+ entries verified in 36.86ms).",
+      "Tested & Rate-Limited: Redis sliding-window rate limiting and pytest coverage for TOCTOU defense, auth enforcement, and tamper detection."
     ],
-    architectureDiagram: `UI Action ──▶ Typed Reducer (Optimistic State)
-                   │
-                   ├──▶ IndexedDB Local Store (Offline Queue)
-                   └──▶ WebSocket Sync (Multi-Tab Broadcast)`,
+    architectureDiagram: `AI Host (Claude / Cursor) ◀──MCP──▶ MCPServer (mcp v2 SDK)
+                                         │
+                                         ▼
+                            Pydantic + Canonical SHA-256 Hash
+                                         │
+                                         ▼
+                            Risk Policy (ALLOW / REQUIRE_APPROVAL / DENY)
+                            ├── LOW  ──▶ Execute Tool
+                            └── HIGH ──▶ WebSocket HITL Console (JWT Auth)
+                                         │ [HMAC Token + Hash Match]
+                                         ▼
+                            Execute ──▶ SHA-256 Hash-Chained Audit Log`,
     architectureDetails:
-      "Deterministic TypeScript reducer driving optimistic React updates backed by IndexedDB local storage and WebSocket cross-tab synchronization.",
+      "Official Python MCPServer wrapping tool invocations in strict Pydantic validation, canonical SHA-256 argument hashing, policy classification, WebSocket HITL approval gating, and hash-chained audit logging.",
     problem:
-      "Browser-based productivity tools often lose edits or stall UI interactions when network connectivity drops or across multiple open tabs.",
+      "Autonomous AI agents wired to MCP tools (GitHub, databases, filesystems) can execute destructive or tampered tool calls without human oversight or verifiable audit trails.",
     approach:
-      "Modeled every task mutation as a pure typed reducer action persisted in IndexedDB first, then broadcast asynchronously over WebSockets.",
+      "Built a 6-step HITL gateway that binds every human approval cryptographically via HMAC-SHA256 to the exact canonical SHA-256 argument digest, blocking TOCTOU mutation attacks.",
     challenges: [
-      "Preventing state drift between queued offline mutations and incoming remote updates",
-      "Ensuring full keyboard and screen-reader accessibility across drag/move workflows"
+      "Preventing Time-of-Check-to-Time-of-Use (TOCTOU) attacks where tool arguments change after human approval",
+      "Fanning out approval queue updates to concurrent WebSocket reviewer consoles with low latency",
+      "Detecting any retrospective tampering across 1,000+ persisted audit log records cleanly"
     ],
     learnings: [
-      "Deterministic action logs make optimistic rollback and offline replay straightforward",
-      "Local-first persistence dramatically improves perceived responsiveness"
+      "Canonical JSON serialization before SHA-256 hashing is critical for deterministic signature verification",
+      "Single-use, TTL-scoped HMAC approval tokens eliminate replay risks in agentic workflows",
+      "Security control planes should ship with reproducible benchmarks and adversarial pytest suites"
     ],
-    github: "https://github.com/VanshGour/TaskFlow",
-    type: "taskflow"
+    github: "https://github.com/VanshGour/mcp-hitl-security-gateway",
+    type: "mcpgateway"
   }
 ];
 
