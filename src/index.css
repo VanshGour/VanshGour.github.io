@@ -24,7 +24,8 @@
   body {
     background-color: var(--bg-canvas);
     color: var(--ink-primary);
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
     overflow-x: hidden;
   }
 
@@ -46,33 +47,26 @@
   }
 }
 
-.font-condensed {
-  font-family: 'Antonio', sans-serif;
-}
-
-.font-serif-brand {
-  font-family: 'Instrument Serif', Georgia, serif;
-}
-
 .font-display {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
 }
 
 .font-mono {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 }
 
 .editorial-card {
   background-color: #ffffff;
   border: 1px solid #e7e1d8;
-  box-shadow: 0 14px 40px rgba(20, 18, 16, 0.045);
+  box-shadow: 0 10px 32px rgba(20, 18, 16, 0.04);
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
 .editorial-card-hover:hover {
   transform: translateY(-2px);
   border-color: #d6cec2;
-  box-shadow: 0 22px 54px rgba(20, 18, 16, 0.08);
+  box-shadow: 0 18px 46px rgba(20, 18, 16, 0.075);
 }
 
 @media (prefers-reduced-motion: reduce) {

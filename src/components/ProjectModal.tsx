@@ -93,7 +93,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
 
           <div className="p-6 sm:p-8 space-y-7">
             <div>
-              <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-[#141210] mb-2">
+              <h2 className="text-2xl sm:text-3xl font-display font-semibold text-[#141210] tracking-[-0.03em] mb-2">
                 {project.title}
               </h2>
               <p className="text-sm sm:text-base text-[#57534E] leading-relaxed">

@@ -90,10 +90,10 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ open, onClose }) => {
             {/* Structured Resume Document */}
             <div className="overflow-y-auto p-6 sm:p-10 space-y-7 text-[#292524] text-sm">
               <div className="pb-6 border-b border-[#E7E1D8]">
-                <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#141210] tracking-tight">
+                <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#141210] tracking-[-0.03em]">
                   {profile.name}
                 </h2>
-                <p className="text-sm font-semibold text-[#EA580C] mt-1">
+                <p className="text-sm font-medium text-[#EA580C] mt-1">
                   {profile.role}
                 </p>
                 <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mt-3 text-xs font-mono text-[#57534E]">

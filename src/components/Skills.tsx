@@ -16,11 +16,8 @@ export const Skills: React.FC<SkillsProps> = ({ onOpenResume }) => {
           {/* Left Narrative + Metrics Column */}
           <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-6">
             <div>
-              <span className="font-mono text-xs font-semibold text-[#EA580C] uppercase tracking-widest block mb-2">
-                About &amp; Capabilities
-              </span>
-              <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-[#141210] tracking-tight">
-                Technical Stack
+              <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#141210] tracking-[-0.03em]">
+                About &amp; Technical Stack
               </h2>
             </div>
 
@@ -38,10 +35,10 @@ export const Skills: React.FC<SkillsProps> = ({ onOpenResume }) => {
                   key={stat.label}
                   className="p-4 rounded-2xl bg-[#FAF8F5] border border-[#E7E1D8]"
                 >
-                  <div className="font-display font-extrabold text-xl sm:text-2xl text-[#141210]">
+                  <div className="font-display font-semibold text-xl sm:text-2xl text-[#141210] tracking-tight">
                     {stat.value}
                   </div>
-                  <div className="text-[11px] text-[#57534E] mt-0.5">{stat.label}</div>
+                  <div className="text-xs text-[#57534E] mt-0.5">{stat.label}</div>
                 </div>
               ))}
             </div>
@@ -49,7 +46,7 @@ export const Skills: React.FC<SkillsProps> = ({ onOpenResume }) => {
             <button
               type="button"
               onClick={onOpenResume}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#141210] hover:bg-[#EA580C] text-white text-xs font-semibold tracking-wide transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#141210] hover:bg-[#EA580C] text-white text-xs font-medium transition-colors cursor-pointer"
             >
               <FileText className="w-3.5 h-3.5" />
               <span>Preview &amp; Download Resume</span>
@@ -68,10 +65,10 @@ export const Skills: React.FC<SkillsProps> = ({ onOpenResume }) => {
                 className="rounded-3xl bg-[#FAF8F5] border border-[#E7E1D8] p-6"
               >
                 <div className="flex items-baseline justify-between mb-1">
-                  <h3 className="font-display font-bold text-base sm:text-lg text-[#141210]">
+                  <h3 className="font-display font-semibold text-base text-[#141210] tracking-tight">
                     {category.title}
                   </h3>
-                  <span className="font-mono text-xs font-bold text-[#EA580C]">
+                  <span className="font-mono text-xs text-[#EA580C]">
                     {category.number}
                   </span>
                 </div>
@@ -80,10 +77,10 @@ export const Skills: React.FC<SkillsProps> = ({ onOpenResume }) => {
                 <div className="divide-y divide-[#E7E1D8] border-t border-[#E7E1D8]">
                   {category.items.map((item) => (
                     <div key={item.name} className="py-2.5">
-                      <div className="text-xs font-semibold text-[#141210]">
+                      <div className="text-xs font-medium text-[#141210]">
                         {item.name}
                       </div>
-                      <div className="font-mono text-[10px] text-[#78716C] mt-0.5">
+                      <div className="text-[11px] text-[#78716C] mt-0.5">
                         {item.detail}
                       </div>
                     </div>

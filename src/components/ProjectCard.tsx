@@ -40,19 +40,15 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect, ind
       className="editorial-card editorial-card-hover rounded-3xl p-6 sm:p-8 flex flex-col justify-between"
     >
       <div>
-        <div className="flex items-center justify-between gap-3 mb-4">
-          <div className="flex items-center gap-2.5">
-            <span className="font-mono text-xs font-bold text-[#EA580C]">
-              {project.number}
-            </span>
-            <span className="text-[#D6CEC2]">/</span>
-            <span className="font-mono text-[11px] text-[#78716C] uppercase tracking-wider">
-              {project.category}
-            </span>
+        <div className="flex items-center justify-between gap-3 mb-3">
+          <div className="flex items-center gap-2 text-xs text-[#78716C]">
+            <span className="font-mono font-medium text-[#EA580C]">{project.number}</span>
+            <span>·</span>
+            <span className="font-medium">{project.category}</span>
           </div>
         </div>
 
-        <h3 className="font-display font-bold text-xl sm:text-2xl text-[#141210] mb-2.5 tracking-tight">
+        <h3 className="font-display font-semibold text-xl sm:text-2xl text-[#141210] mb-2 tracking-[-0.02em]">
           {project.title}
         </h3>
 

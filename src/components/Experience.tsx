@@ -11,14 +11,11 @@ export const Experience: React.FC = () => {
     <section id="experience" className="py-20 sm:py-28">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="mb-12">
-          <span className="font-mono text-xs font-semibold text-[#EA580C] uppercase tracking-widest block mb-2">
-            Background
-          </span>
-          <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-[#141210] tracking-tight">
-            Education, Leadership &amp; Certifications
+          <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#141210] tracking-[-0.03em]">
+            Education &amp; Experience
           </h2>
           <p className="text-sm sm:text-base text-[#57534E] mt-2 max-w-2xl">
-            Academic foundations in Data Science paired with campus developer communities, operational leadership, and problem-solving practice.
+            Academic grounding in Data Science alongside campus engineering roles, leadership, and Java specialization.
           </p>
         </div>
 
@@ -35,25 +32,25 @@ export const Experience: React.FC = () => {
                 className="editorial-card rounded-3xl p-6"
               >
                 <div className="flex items-start justify-between gap-3 mb-3">
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2 text-xs font-medium text-[#78716C]">
                     <GraduationCap className="w-4 h-4 text-[#EA580C] shrink-0" />
-                    <span className="font-mono text-[11px] uppercase tracking-wider text-[#78716C]">
-                      Education
-                    </span>
+                    <span>Education</span>
                   </div>
                   <span className="font-mono text-[11px] text-[#78716C]">{edu.period}</span>
                 </div>
 
-                <h3 className="font-display font-bold text-lg text-[#141210]">{edu.degree}</h3>
+                <h3 className="font-display font-semibold text-lg text-[#141210] tracking-tight">
+                  {edu.degree}
+                </h3>
                 <p className="text-sm text-[#57534E] mt-0.5">{edu.institute}</p>
 
-                <div className="mt-3 inline-flex items-center px-3 py-1 rounded-full bg-[#FFF4ED] border border-[#FED7AA] font-mono text-xs font-semibold text-[#C2410C]">
+                <div className="mt-3 inline-flex items-center px-3 py-1 rounded-full bg-[#FFF4ED] border border-[#FED7AA] font-mono text-xs font-medium text-[#C2410C]">
                   {edu.score}
                 </div>
 
                 {edu.coursework && (
                   <div className="mt-4 pt-4 border-t border-[#E7E1D8]">
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-[#78716C] block mb-2">
+                    <span className="text-[11px] font-medium text-[#78716C] block mb-2">
                       Relevant Coursework
                     </span>
                     <div className="flex flex-wrap gap-1.5">
@@ -73,8 +70,8 @@ export const Experience: React.FC = () => {
 
             {/* Profiles Card */}
             <div className="editorial-card rounded-3xl p-6">
-              <span className="font-mono text-[11px] uppercase tracking-wider text-[#78716C] block mb-3">
-                Verified Profiles &amp; Languages
+              <span className="text-xs font-medium text-[#78716C] block mb-3">
+                Profiles &amp; Languages
               </span>
               <div className="space-y-2">
                 <a
@@ -117,7 +114,7 @@ export const Experience: React.FC = () => {
                 </a>
               </div>
 
-              <div className="mt-4 pt-3 border-t border-[#E7E1D8] flex items-center justify-between text-xs font-mono text-[#78716C]">
+              <div className="mt-4 pt-3 border-t border-[#E7E1D8] flex items-center justify-between text-xs text-[#78716C]">
                 <span>Languages</span>
                 <span className="text-[#141210] font-medium">{profile.languages.join(" · ")}</span>
               </div>
@@ -139,11 +136,11 @@ export const Experience: React.FC = () => {
                 >
                   <div className="flex flex-wrap items-start justify-between gap-2 mb-3 pb-3 border-b border-[#E7E1D8]">
                     <div>
-                      <div className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold text-[#EA580C] uppercase tracking-wider mb-1">
+                      <div className="inline-flex items-center gap-1.5 text-xs font-medium text-[#EA580C] mb-1">
                         <Icon className="w-3.5 h-3.5" />
                         <span>{item.kind}</span>
                       </div>
-                      <h3 className="font-display font-bold text-lg text-[#141210]">
+                      <h3 className="font-display font-semibold text-lg text-[#141210] tracking-tight">
                         {item.role}
                       </h3>
                       <p className="text-xs text-[#57534E]">
@@ -170,7 +167,7 @@ export const Experience: React.FC = () => {
                     {item.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="px-2.5 py-0.5 rounded-full bg-[#F7F4EF] border border-[#E7E1D8] font-mono text-[10px] text-[#57534E]"
+                        className="px-2.5 py-0.5 rounded-full bg-[#F7F4EF] border border-[#E7E1D8] text-[11px] text-[#57534E]"
                       >
                         {tag}
                       </span>
