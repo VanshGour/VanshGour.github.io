@@ -287,13 +287,11 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume, onOpenCommand }) => {
                       CLASS OF 2027 · INDORE
                     </div>
                   </div>
-                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#EA580C] to-[#9A3412] overflow-hidden border border-[#D6CEC2] shrink-0">
-                    <img
-                      src="/profile-cutout.png"
-                      alt="Vansh Gour"
-                      className="w-full h-full object-cover object-top"
-                    />
-                  </div>
+                  <img
+                    src="/profile.png"
+                    alt="Vansh Gour"
+                    className="w-10 h-10 rounded-full object-cover object-top border border-[#D6CEC2]"
+                  />
                 </div>
               </div>
             </div>
@@ -304,12 +302,12 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume, onOpenCommand }) => {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.1 }}
-            className="hidden lg:flex pointer-events-none absolute bottom-0 left-[48.5%] -translate-x-1/2 z-20 w-[385px] xl:w-[425px] items-end justify-center"
+            className="hidden lg:flex pointer-events-none absolute bottom-0 left-[48.5%] -translate-x-1/2 z-20 w-[390px] xl:w-[435px] items-end justify-center"
           >
             <img
               src="/profile-cutout.png"
               alt="Vansh Gour — Software Engineer"
-              className="w-full h-auto max-h-[555px] object-contain object-bottom drop-shadow-[0_24px_38px_rgba(20,18,16,0.28)]"
+              className="w-full h-auto max-h-[545px] object-contain object-bottom drop-shadow-[0_24px_38px_rgba(20,18,16,0.28)]"
               loading="eager"
             />
           </motion.div>
