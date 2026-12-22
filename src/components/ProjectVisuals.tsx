@@ -15,19 +15,19 @@ export const CareerPilotVisual: React.FC = () => {
   ];
 
   return (
-    <div className="rounded-xl bg-[#060608] border border-white/[0.08] p-4 sm:p-5 flex flex-col justify-between min-h-[290px]">
-      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-white/[0.07]">
-        <span className="font-mono text-[11px] text-zinc-400 uppercase tracking-wider">
+    <div className="rounded-2xl bg-[#F7F4EF] border border-[#E7E1D8] p-4 sm:p-5 flex flex-col justify-between min-h-[280px]">
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-[#E7E1D8]">
+        <span className="font-mono text-[11px] text-[#57534E] uppercase tracking-wider">
           ATS Audit &amp; XYZ Rewriter
         </span>
         <div className="flex items-center gap-1">
           <button
             type="button"
             onClick={() => setMode("before")}
-            className={`px-2.5 py-1 rounded text-[10px] font-mono transition-colors cursor-pointer ${
+            className={`px-2.5 py-1 rounded-full text-[10px] font-mono transition-colors cursor-pointer ${
               mode === "before"
-                ? "bg-white/15 text-white"
-                : "bg-white/[0.04] text-zinc-400 hover:text-white"
+                ? "bg-[#141210] text-white"
+                : "bg-white border border-[#E7E1D8] text-[#57534E] hover:text-[#141210]"
             }`}
           >
             Original Bullet
@@ -35,10 +35,10 @@ export const CareerPilotVisual: React.FC = () => {
           <button
             type="button"
             onClick={() => setMode("after")}
-            className={`px-2.5 py-1 rounded text-[10px] font-mono transition-colors cursor-pointer ${
+            className={`px-2.5 py-1 rounded-full text-[10px] font-mono transition-colors cursor-pointer ${
               mode === "after"
-                ? "bg-[#E50914] text-white"
-                : "bg-white/[0.04] text-zinc-400 hover:text-white"
+                ? "bg-[#EA580C] text-white"
+                : "bg-white border border-[#E7E1D8] text-[#57534E] hover:text-[#141210]"
             }`}
           >
             XYZ Rewrite
@@ -47,16 +47,16 @@ export const CareerPilotVisual: React.FC = () => {
       </div>
 
       <div className="space-y-3 my-auto">
-        <div className="p-3 rounded-lg bg-white/[0.025] border border-white/[0.06]">
+        <div className="p-3.5 rounded-xl bg-white border border-[#E7E1D8]">
           <div className="flex items-center justify-between font-mono text-[10px] mb-1.5">
-            <span className="text-zinc-500">
+            <span className="text-[#78716C]">
               {mode === "before" ? "PASSIVE DRAFT" : "GOOGLE XYZ OUTPUT"}
             </span>
-            <span className={mode === "before" ? "text-amber-400" : "text-emerald-400"}>
+            <span className={mode === "before" ? "text-amber-700 font-semibold" : "text-emerald-700 font-semibold"}>
               {mode === "before" ? "ATS Score: 58/100" : "ATS Score: 89/100"}
             </span>
           </div>
-          <p className="text-xs text-zinc-200 leading-relaxed">
+          <p className="text-xs text-[#292524] leading-relaxed">
             {mode === "before"
               ? '"Worked on backend caching with Redis to make the URL shortener faster for users."'
               : '"Reduced p95 redirect latency to <20ms under high-throughput traffic by implementing a multi-tier Redis Cache-Aside layer with connection pooling, cutting PostgreSQL query load by 85%+."'}
@@ -67,16 +67,16 @@ export const CareerPilotVisual: React.FC = () => {
           {checks.map((c) => (
             <div
               key={c.label}
-              className="flex items-center justify-between px-2.5 py-2 rounded-lg bg-black/50 border border-white/[0.05] font-mono text-[10px]"
+              className="flex items-center justify-between px-3 py-2 rounded-xl bg-white border border-[#E7E1D8] font-mono text-[10px]"
             >
-              <span className="text-zinc-400">{c.label}</span>
-              <span className="text-white font-semibold">{c.score}</span>
+              <span className="text-[#57534E]">{c.label}</span>
+              <span className="text-[#141210] font-semibold">{c.score}</span>
             </div>
           ))}
         </div>
       </div>
 
-      <div className="pt-3 mt-3 border-t border-white/[0.07] flex items-center justify-between font-mono text-[10px] text-zinc-500">
+      <div className="pt-3 mt-3 border-t border-[#E7E1D8] flex items-center justify-between font-mono text-[10px] text-[#78716C]">
         <span>AUTH: STATELESS JWT + BCRYPT</span>
         <span>ORM: SQLALCHEMY / PGSQL</span>
       </div>
@@ -92,7 +92,7 @@ export const UrlShortenerVisual: React.FC = () => {
     hit: {
       label: "Cache HIT",
       latency: "<20ms p95",
-      badgeClass: "text-emerald-400",
+      badgeClass: "text-emerald-700 font-semibold",
       steps: [
         { node: "Spring Boot API", detail: "GET /r/x9K2m", active: true },
         { node: "Redis Lua Limiter", detail: "Atomic IP check: ALLOW", active: true },
@@ -103,7 +103,7 @@ export const UrlShortenerVisual: React.FC = () => {
     miss: {
       label: "Cache MISS",
       latency: "42ms",
-      badgeClass: "text-sky-400",
+      badgeClass: "text-sky-700 font-semibold",
       steps: [
         { node: "Spring Boot API", detail: "GET /r/b4Q8z", active: true },
         { node: "Redis Lua Limiter", detail: "Atomic IP check: ALLOW", active: true },
@@ -114,7 +114,7 @@ export const UrlShortenerVisual: React.FC = () => {
     limited: {
       label: "Rate Limited",
       latency: "3ms",
-      badgeClass: "text-amber-400",
+      badgeClass: "text-[#C2410C] font-semibold",
       steps: [
         { node: "Spring Boot API", detail: "Burst IP detected", active: true },
         { node: "Redis Lua Limiter", detail: "Atomic script -> HTTP 429", active: true },
@@ -128,9 +128,9 @@ export const UrlShortenerVisual: React.FC = () => {
   const current = scenarios[scenario];
 
   return (
-    <div className="rounded-xl bg-[#060608] border border-white/[0.08] p-4 sm:p-5 flex flex-col justify-between min-h-[290px]">
-      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-white/[0.07]">
-        <span className="font-mono text-[11px] text-zinc-400 uppercase tracking-wider">
+    <div className="rounded-2xl bg-[#F7F4EF] border border-[#E7E1D8] p-4 sm:p-5 flex flex-col justify-between min-h-[280px]">
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-[#E7E1D8]">
+        <span className="font-mono text-[11px] text-[#57534E] uppercase tracking-wider">
           Cache-Aside &amp; Lua Path
         </span>
         <div className="flex items-center gap-1">
@@ -139,10 +139,10 @@ export const UrlShortenerVisual: React.FC = () => {
               key={key}
               type="button"
               onClick={() => setScenario(key)}
-              className={`px-2 py-1 rounded text-[10px] font-mono transition-colors cursor-pointer ${
+              className={`px-2.5 py-1 rounded-full text-[10px] font-mono transition-colors cursor-pointer ${
                 scenario === key
-                  ? "bg-[#E50914] text-white"
-                  : "bg-white/[0.04] text-zinc-400 hover:text-white"
+                  ? "bg-[#EA580C] text-white"
+                  : "bg-white border border-[#E7E1D8] text-[#57534E] hover:text-[#141210]"
               }`}
             >
               {scenarios[key].label}
@@ -155,10 +155,10 @@ export const UrlShortenerVisual: React.FC = () => {
         {current.steps.map((s) => (
           <div
             key={s.node}
-            className={`flex items-center justify-between px-3 py-2 rounded-lg border font-mono text-[11px] transition-colors ${
+            className={`flex items-center justify-between px-3 py-2 rounded-xl border font-mono text-[11px] transition-colors ${
               s.active
-                ? "bg-white/[0.03] border-white/[0.12] text-white"
-                : "bg-black/30 border-white/[0.04] text-zinc-600"
+                ? "bg-white border-[#DDD5C9] text-[#141210]"
+                : "bg-[#EFEBE4] border-transparent text-[#A8A29E]"
             }`}
           >
             <span className="font-semibold">{s.node}</span>
@@ -167,8 +167,8 @@ export const UrlShortenerVisual: React.FC = () => {
         ))}
       </div>
 
-      <div className="pt-3 mt-3 border-t border-white/[0.07] flex items-center justify-between font-mono text-[10px]">
-        <span className="text-zinc-500">POOLING + BASE62 + JUNIT</span>
+      <div className="pt-3 mt-3 border-t border-[#E7E1D8] flex items-center justify-between font-mono text-[10px]">
+        <span className="text-[#78716C]">POOLING + BASE62 + JUNIT</span>
         <span className={current.badgeClass}>LATENCY: {current.latency}</span>
       </div>
     </div>
@@ -207,9 +207,9 @@ export const DpiVisual: React.FC = () => {
   const flow = flows[idx];
 
   return (
-    <div className="rounded-xl bg-[#060608] border border-white/[0.08] p-4 sm:p-5 flex flex-col justify-between min-h-[290px]">
-      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-white/[0.07]">
-        <span className="font-mono text-[11px] text-zinc-400 uppercase tracking-wider">
+    <div className="rounded-2xl bg-[#F7F4EF] border border-[#E7E1D8] p-4 sm:p-5 flex flex-col justify-between min-h-[280px]">
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-[#E7E1D8]">
+        <span className="font-mono text-[11px] text-[#57534E] uppercase tracking-wider">
           C++ DPI Pipeline Trace
         </span>
         <div className="flex items-center gap-1">
@@ -218,10 +218,10 @@ export const DpiVisual: React.FC = () => {
               key={f.label}
               type="button"
               onClick={() => setIdx(i)}
-              className={`px-2 py-1 rounded text-[10px] font-mono transition-colors cursor-pointer ${
+              className={`px-2.5 py-1 rounded-full text-[10px] font-mono transition-colors cursor-pointer ${
                 idx === i
-                  ? "bg-[#E50914] text-white"
-                  : "bg-white/[0.04] text-zinc-400 hover:text-white"
+                  ? "bg-[#EA580C] text-white"
+                  : "bg-white border border-[#E7E1D8] text-[#57534E] hover:text-[#141210]"
               }`}
             >
               {f.label}
@@ -231,36 +231,36 @@ export const DpiVisual: React.FC = () => {
       </div>
 
       <div className="space-y-2.5 my-auto font-mono text-[11px]">
-        <div className="p-2.5 rounded-lg bg-white/[0.025] border border-white/[0.06]">
-          <span className="text-[10px] text-zinc-500 block">5-TUPLE FLOW</span>
-          <span className="text-white">{flow.tuple}</span>
+        <div className="p-2.5 rounded-xl bg-white border border-[#E7E1D8]">
+          <span className="text-[10px] text-[#78716C] block">5-TUPLE FLOW</span>
+          <span className="text-[#141210] font-medium">{flow.tuple}</span>
         </div>
 
-        <div className="flex items-center gap-2 text-[10px] text-zinc-400">
-          <span className="px-2 py-1 rounded bg-white/[0.03] border border-white/[0.06]">Reader</span>
-          <ArrowRight className="w-3 h-3 text-zinc-600" />
-          <span className="px-2 py-1 rounded bg-white/[0.03] border border-white/[0.06]">LB Hash</span>
-          <ArrowRight className="w-3 h-3 text-zinc-600" />
-          <span className="px-2 py-1 rounded bg-white/[0.03] border border-white/[0.06] text-white">
+        <div className="flex flex-wrap items-center gap-1.5 text-[10px] text-[#57534E]">
+          <span className="px-2 py-1 rounded-md bg-white border border-[#E7E1D8]">Reader</span>
+          <ArrowRight className="w-3 h-3 text-[#A8A29E]" />
+          <span className="px-2 py-1 rounded-md bg-white border border-[#E7E1D8]">LB Hash</span>
+          <ArrowRight className="w-3 h-3 text-[#A8A29E]" />
+          <span className="px-2 py-1 rounded-md bg-white border border-[#E7E1D8] text-[#141210] font-semibold">
             {flow.worker}
           </span>
         </div>
 
         <div className="grid grid-cols-2 gap-2">
-          <div className="p-2.5 rounded-lg bg-black/50 border border-white/[0.05]">
-            <span className="text-[10px] text-zinc-500 block">TLS SNI / PARSE</span>
-            <span className="text-zinc-200">{flow.sni}</span>
+          <div className="p-2.5 rounded-xl bg-white border border-[#E7E1D8]">
+            <span className="text-[10px] text-[#78716C] block">TLS SNI / PARSE</span>
+            <span className="text-[#141210]">{flow.sni}</span>
           </div>
-          <div className="p-2.5 rounded-lg bg-black/50 border border-white/[0.05]">
-            <span className="text-[10px] text-zinc-500 block">POLICY ACTION</span>
-            <span className={flow.verdict === "DROP" ? "text-[#E50914] font-bold" : "text-emerald-400 font-bold"}>
+          <div className="p-2.5 rounded-xl bg-white border border-[#E7E1D8]">
+            <span className="text-[10px] text-[#78716C] block">POLICY ACTION</span>
+            <span className={flow.verdict === "DROP" ? "text-[#C2410C] font-bold" : "text-emerald-700 font-bold"}>
               {flow.verdict}
             </span>
           </div>
         </div>
       </div>
 
-      <div className="pt-3 mt-3 border-t border-white/[0.07] flex items-center justify-between font-mono text-[10px] text-zinc-500">
+      <div className="pt-3 mt-3 border-t border-[#E7E1D8] flex items-center justify-between font-mono text-[10px] text-[#78716C]">
         <span>QUEUE: TSQUEUE (MUTEX + CONDVAR)</span>
         <span>LOCK-LOCAL FLOW STATE</span>
       </div>
@@ -285,19 +285,19 @@ export const TaskFlowVisual: React.FC = () => {
       ];
 
   return (
-    <div className="rounded-xl bg-[#060608] border border-white/[0.08] p-4 sm:p-5 flex flex-col justify-between min-h-[290px]">
-      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-white/[0.07]">
-        <span className="font-mono text-[11px] text-zinc-400 uppercase tracking-wider">
+    <div className="rounded-2xl bg-[#F7F4EF] border border-[#E7E1D8] p-4 sm:p-5 flex flex-col justify-between min-h-[280px]">
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-[#E7E1D8]">
+        <span className="font-mono text-[11px] text-[#57534E] uppercase tracking-wider">
           Offline-First Reducer Log
         </span>
         <div className="flex items-center gap-1">
           <button
             type="button"
             onClick={() => setOffline(false)}
-            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded text-[10px] font-mono transition-colors cursor-pointer ${
+            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-mono transition-colors cursor-pointer ${
               !offline
-                ? "bg-[#E50914] text-white"
-                : "bg-white/[0.04] text-zinc-400 hover:text-white"
+                ? "bg-[#EA580C] text-white"
+                : "bg-white border border-[#E7E1D8] text-[#57534E] hover:text-[#141210]"
             }`}
           >
             <Wifi className="w-3 h-3" />
@@ -306,10 +306,10 @@ export const TaskFlowVisual: React.FC = () => {
           <button
             type="button"
             onClick={() => setOffline(true)}
-            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded text-[10px] font-mono transition-colors cursor-pointer ${
+            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-mono transition-colors cursor-pointer ${
               offline
-                ? "bg-[#E50914] text-white"
-                : "bg-white/[0.04] text-zinc-400 hover:text-white"
+                ? "bg-[#EA580C] text-white"
+                : "bg-white border border-[#E7E1D8] text-[#57534E] hover:text-[#141210]"
             }`}
           >
             <WifiOff className="w-3 h-3" />
@@ -322,17 +322,17 @@ export const TaskFlowVisual: React.FC = () => {
         {actions.map((act) => (
           <div
             key={act.type}
-            className="flex items-center justify-between p-2.5 rounded-lg bg-white/[0.025] border border-white/[0.06]"
+            className="flex items-center justify-between p-3 rounded-xl bg-white border border-[#E7E1D8]"
           >
             <div>
-              <span className="text-white font-semibold block">{act.type}</span>
-              <span className="text-[10px] text-zinc-400">{act.payload}</span>
+              <span className="text-[#141210] font-semibold block">{act.type}</span>
+              <span className="text-[10px] text-[#57534E]">{act.payload}</span>
             </div>
             <span
-              className={`px-2 py-0.5 rounded text-[10px] ${
+              className={`px-2.5 py-0.5 rounded-full text-[10px] font-medium ${
                 offline
-                  ? "bg-amber-500/10 text-amber-400 border border-amber-500/30"
-                  : "bg-emerald-500/10 text-emerald-400 border border-emerald-500/30"
+                  ? "bg-amber-50 text-amber-800 border border-amber-200"
+                  : "bg-emerald-50 text-emerald-800 border border-emerald-200"
               }`}
             >
               {act.state}
@@ -341,9 +341,9 @@ export const TaskFlowVisual: React.FC = () => {
         ))}
       </div>
 
-      <div className="pt-3 mt-3 border-t border-white/[0.07] flex items-center justify-between font-mono text-[10px] text-zinc-500">
+      <div className="pt-3 mt-3 border-t border-[#E7E1D8] flex items-center justify-between font-mono text-[10px] text-[#78716C]">
         <span>STORE: INDEXEDDB + USEREDUCER</span>
-        <span className={offline ? "text-amber-400" : "text-emerald-400"}>
+        <span className={offline ? "text-amber-700 font-semibold" : "text-emerald-700 font-semibold"}>
           {offline ? "LOCAL OPTIMISTIC MODE" : "MULTI-TAB WS SYNCED"}
         </span>
       </div>

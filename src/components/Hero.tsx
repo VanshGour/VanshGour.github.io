@@ -1,18 +1,26 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, FileText, Code2, Copy, Check, MapPin } from "lucide-react";
+import { ArrowUpRight, FileText, Menu, Quote, Code2, Copy, Check } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "./Icons";
 import { profile } from "../data/profile";
 
 interface HeroProps {
   onOpenResume: () => void;
+  onOpenCommand: () => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
+const topLinks = [
+  { label: "WORK", href: "#projects" },
+  { label: "SKILLS", href: "#skills" },
+  { label: "EXPERIENCE", href: "#experience" },
+  { label: "CONTACT", href: "#contact" }
+];
+
+export const Hero: React.FC<HeroProps> = ({ onOpenResume, onOpenCommand }) => {
   const [copied, setCopied] = useState(false);
 
-  const scrollToProjects = () => {
-    const el = document.getElementById("projects");
+  const scrollTo = (href: string) => {
+    const el = document.querySelector(href);
     if (el) el.scrollIntoView({ behavior: "smooth" });
   };
 
@@ -23,159 +31,286 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
   };
 
   return (
-    <section id="home" className="relative pt-28 sm:pt-36 pb-16 sm:pb-24 border-b border-white/[0.06]">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left Editorial Column */}
+    <section id="home" className="bg-[#FAF8F5] p-2.5 sm:p-4 lg:p-5">
+      {/* Main Split Editorial Frame */}
+      <div className="relative mx-auto max-w-[1380px] rounded-[28px] sm:rounded-[34px] bg-gradient-to-br from-[#BD3A03] via-[#E24E09] to-[#F47216] overflow-hidden shadow-[0_30px_80px_rgba(194,65,12,0.22)]">
+        {/* Subtle Organic Geometric Background Arcs (matching reference composition) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 left-[14%] w-[480px] h-[480px] rounded-full bg-[#C2410C]/45"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-28 left-[18%] w-[420px] h-[420px] rounded-full bg-[#FB923C]/30"
+        />
+
+        <div className="relative grid grid-cols-1 lg:grid-cols-12 min-h-[640px] lg:min-h-[700px]">
+          {/* ─── LEFT WARM ORANGE PANEL ─── */}
+          <div className="lg:col-span-6 relative z-10 flex flex-col justify-between p-7 sm:p-10 lg:p-12 text-white">
+            {/* Top-left editorial brand mark */}
+            <div className="flex items-center justify-between">
+              <a href="#home" className="inline-flex items-center gap-2.5 group">
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  className="text-white"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M4 6L10.5 18L16.5 7.5M14 14L20 18"
+                    stroke="currentColor"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+                <span className="font-serif-brand text-2xl sm:text-[26px] tracking-tight text-white">
+                  Vansh Gour
+                </span>
+              </a>
+
+              {/* Mobile quick resume & menu */}
+              <div className="flex lg:hidden items-center gap-2">
+                <button
+                  type="button"
+                  onClick={onOpenResume}
+                  className="px-3.5 py-1.5 rounded-full bg-white text-[#141210] text-xs font-semibold cursor-pointer"
+                >
+                  Resume
+                </button>
+                <button
+                  type="button"
+                  onClick={onOpenCommand}
+                  aria-label="Open quick navigation menu"
+                  className="w-8 h-8 rounded-full bg-white/15 text-white flex items-center justify-center cursor-pointer"
+                >
+                  <Menu className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+
+            {/* Center Condensed Headline + Tagline + Pill CTA */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45 }}
+              className="my-10 lg:my-auto max-w-[360px]"
+            >
+              <h1 className="font-condensed font-bold uppercase text-white text-[80px] sm:text-[100px] xl:text-[118px] leading-[0.86] tracking-[-0.02em] mb-6 select-none">
+                BUILD.
+              </h1>
+
+              <p className="text-base sm:text-lg text-white/95 font-medium leading-snug max-w-[290px] mb-7">
+                Backends that scale.
+                <br />
+                Software built with care.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => scrollTo("#projects")}
+                  className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-white hover:bg-[#FAF8F5] text-[#141210] text-xs font-bold tracking-wider uppercase shadow-[0_12px_30px_rgba(0,0,0,0.16)] hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
+                >
+                  <span>VIEW WORK</span>
+                  <ArrowUpRight className="w-4 h-4 text-[#EA580C]" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={onOpenResume}
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-black/20 hover:bg-black/30 border border-white/25 text-white text-xs font-semibold tracking-wider uppercase transition-colors cursor-pointer"
+                >
+                  <FileText className="w-3.5 h-3.5" />
+                  <span>RESUME</span>
+                </button>
+              </div>
+            </motion.div>
+
+            {/* Bottom-left stack proof badges */}
+            <div className="pt-4">
+              <div className="flex flex-wrap items-center gap-2 mb-3">
+                {["Java", "Python", "Redis", "React"].map((tech) => (
+                  <span
+                    key={tech}
+                    className="px-3 py-1.5 rounded-full bg-[#1C1917]/90 border border-white/15 text-white font-mono text-[11px] font-medium shadow-xs"
+                  >
+                    {tech}
+                  </span>
+                ))}
+                <span className="px-3 py-1.5 rounded-full bg-white text-[#EA580C] font-mono text-[11px] font-bold shadow-xs">
+                  150+ LC
+                </span>
+              </div>
+              <p className="text-xs text-white/90 leading-relaxed max-w-[290px]">
+                B.Tech Data Science · IPS Academy, Indore
+                <br />
+                CGPA 7.95/10 · Graduating Jun 2027
+              </p>
+            </div>
+          </div>
+
+          {/* ─── RIGHT NESTED WHITE PANEL ─── */}
+          <div className="lg:col-span-6 p-2.5 sm:p-4 lg:py-3.5 lg:pr-3.5 lg:pl-0 flex">
+            <div className="relative w-full rounded-[24px] sm:rounded-[28px] bg-white text-[#141210] p-6 sm:p-8 lg:p-10 flex flex-col justify-between shadow-[0_20px_50px_rgba(0,0,0,0.08)]">
+              {/* Top-right Navigation inside white card */}
+              <div className="hidden lg:flex items-center justify-end gap-7">
+                <nav className="flex items-center gap-6">
+                  {topLinks.map((link) => (
+                    <a
+                      key={link.href}
+                      href={link.href}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        scrollTo(link.href);
+                      }}
+                      className="text-[11px] font-semibold tracking-[0.14em] text-[#57534E] hover:text-[#141210] transition-colors"
+                    >
+                      {link.label}
+                    </a>
+                  ))}
+                </nav>
+
+                <button
+                  type="button"
+                  onClick={onOpenCommand}
+                  aria-label="Open quick navigation menu"
+                  title="Quick Jump (Ctrl+K)"
+                  className="w-10 h-10 rounded-full bg-[#F4F1EC] hover:bg-[#EAE4DC] text-[#141210] flex items-center justify-center transition-colors cursor-pointer"
+                >
+                  <Menu className="w-4 h-4" />
+                </button>
+              </div>
+
+              {/* Mobile portrait preview so mobile keeps strong human identity */}
+              <div className="lg:hidden flex items-center gap-4 pb-5 mb-5 border-b border-[#EAE4DC]">
+                <div className="w-20 h-20 rounded-2xl bg-gradient-to-b from-[#EA580C] to-[#C2410C] overflow-hidden shrink-0">
+                  <img
+                    src="/profile-cutout.png"
+                    alt="Vansh Gour"
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
+                <div>
+                  <div className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-widest text-[#78716C] mb-1">
+                    <span>Available For</span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#EA580C]" />
+                  </div>
+                  <h2 className="font-display font-bold text-lg text-[#141210] leading-tight">
+                    Software Engineer Roles
+                  </h2>
+                  <p className="text-xs text-[#57534E] mt-1">
+                    Java · Spring Boot · Python · FastAPI · React · Redis
+                  </p>
+                </div>
+              </div>
+
+              {/* Mid-right Availability & Direct Actions (pushed right to leave room for portrait seam) */}
+              <div className="hidden lg:flex flex-col items-start lg:pl-[46%] my-auto py-8">
+                <div className="inline-flex items-center gap-2 text-[11px] font-mono tracking-[0.14em] uppercase text-[#78716C] mb-2">
+                  <span>AVAILABLE FOR</span>
+                  <span className="w-2 h-2 rounded-full bg-[#EA580C]" />
+                </div>
+
+                <h2 className="font-display font-bold text-2xl xl:text-[28px] text-[#141210] leading-[1.15] tracking-tight mb-3">
+                  Software Engineer
+                  <br />
+                  Roles
+                </h2>
+
+                <p className="text-xs text-[#57534E] leading-relaxed mb-4">
+                  Java, Python, Spring Boot, FastAPI, React, PostgreSQL &amp; Redis.
+                </p>
+
+                <div className="flex flex-wrap items-center gap-2">
+                  <a
+                    href={profile.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-2 rounded-full bg-[#F4F1EC] hover:bg-[#141210] text-[#141210] hover:text-white transition-colors"
+                    aria-label="GitHub"
+                  >
+                    <GithubIcon className="w-3.5 h-3.5" />
+                  </a>
+                  <a
+                    href={profile.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-2 rounded-full bg-[#F4F1EC] hover:bg-[#141210] text-[#141210] hover:text-white transition-colors"
+                    aria-label="LinkedIn"
+                  >
+                    <LinkedinIcon className="w-3.5 h-3.5" />
+                  </a>
+                  <a
+                    href={profile.leetcode}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-2 rounded-full bg-[#F4F1EC] hover:bg-[#141210] text-[#141210] hover:text-white transition-colors"
+                    aria-label="LeetCode"
+                  >
+                    <Code2 className="w-3.5 h-3.5" />
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F4F1EC] hover:bg-[#EAE4DC] text-[11px] font-mono text-[#141210] transition-colors cursor-pointer"
+                  >
+                    {copied ? (
+                      <>
+                        <Check className="w-3 h-3 text-emerald-600" />
+                        <span>Copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-3 h-3 text-[#EA580C]" />
+                        <span>Email</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+              </div>
+
+              {/* Bottom-right Highlight Card (mirrors warm-gray card in reference) */}
+              <div className="relative z-30 lg:ml-auto lg:w-[56%] rounded-2xl bg-[#F4F2EE] border border-[#E8E3DC] p-5">
+                <Quote className="w-5 h-5 text-[#EA580C] fill-[#EA580C] mb-2.5" />
+                <p className="text-xs sm:text-[13px] text-[#292524] leading-relaxed mb-4">
+                  Engineered sub-20ms p95 redirects with multi-tier Redis Cache-Aside, cutting database query load by 85%+.
+                </p>
+                <div className="flex items-center justify-between gap-3">
+                  <div>
+                    <div className="text-[11px] font-bold tracking-wider uppercase text-[#141210]">
+                      VANSH GOUR
+                    </div>
+                    <div className="text-[10px] font-mono uppercase tracking-wider text-[#78716C]">
+                      CLASS OF 2027 · INDORE
+                    </div>
+                  </div>
+                  <img
+                    src="/profile.png"
+                    alt="Vansh Gour"
+                    className="w-10 h-10 rounded-full object-cover object-top border border-[#D6CEC2]"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* ─── CENTER OVERLAPPING PORTRAIT BREAKING THE SEAM (DESKTOP) ─── */}
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, ease: "easeOut" }}
-            className="lg:col-span-7"
+            transition={{ duration: 0.55, delay: 0.1 }}
+            className="hidden lg:flex pointer-events-none absolute bottom-0 left-[48.5%] -translate-x-1/2 z-20 w-[390px] xl:w-[435px] items-end justify-center"
           >
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.03] border border-white/[0.09] text-xs font-mono text-zinc-300 mb-6">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-              <span>{profile.availability}</span>
-            </div>
-
-            <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white leading-[1.05] mb-5">
-              {profile.name}
-              <span className="block text-zinc-400 font-medium text-2xl sm:text-3xl md:text-4xl mt-2.5 tracking-tight">
-                {profile.shortRole}
-              </span>
-            </h1>
-
-            <p className="text-base sm:text-lg text-zinc-300 leading-relaxed max-w-2xl mb-4">
-              {profile.bio}
-            </p>
-            <p className="font-mono text-xs text-zinc-500 mb-8">
-              {profile.stackLine}
-            </p>
-
-            {/* Primary & Secondary Actions */}
-            <div className="flex flex-wrap items-center gap-3 mb-7">
-              <button
-                type="button"
-                onClick={scrollToProjects}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#E50914] hover:bg-[#c80812] text-white text-sm font-medium transition-colors cursor-pointer group"
-              >
-                <span>Explore Selected Work</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-              </button>
-
-              <button
-                type="button"
-                onClick={onOpenResume}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/12 text-white text-sm font-medium transition-colors cursor-pointer"
-              >
-                <FileText className="w-4 h-4 text-[#E50914]" />
-                <span>View Resume</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={handleCopyEmail}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-transparent hover:bg-white/[0.04] border border-white/[0.08] text-zinc-300 hover:text-white text-xs font-mono transition-colors cursor-pointer"
-              >
-                {copied ? (
-                  <>
-                    <Check className="w-3.5 h-3.5 text-emerald-400" />
-                    <span className="text-emerald-400">Copied</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-3.5 h-3.5 text-zinc-400" />
-                    <span>{profile.email}</span>
-                  </>
-                )}
-              </button>
-            </div>
-
-            {/* Social Strip */}
-            <div className="flex items-center gap-3">
-              <a
-                href={profile.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/[0.02] hover:bg-white/[0.06] border border-white/[0.07] text-xs font-mono text-zinc-300 hover:text-white transition-colors"
-              >
-                <GithubIcon className="w-3.5 h-3.5" />
-                <span>GitHub</span>
-              </a>
-              <a
-                href={profile.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/[0.02] hover:bg-white/[0.06] border border-white/[0.07] text-xs font-mono text-zinc-300 hover:text-white transition-colors"
-              >
-                <LinkedinIcon className="w-3.5 h-3.5" />
-                <span>LinkedIn</span>
-              </a>
-              <a
-                href={profile.leetcode}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/[0.02] hover:bg-white/[0.06] border border-white/[0.07] text-xs font-mono text-zinc-300 hover:text-white transition-colors"
-              >
-                <Code2 className="w-3.5 h-3.5" />
-                <span>LeetCode</span>
-              </a>
-            </div>
+            <img
+              src="/profile-cutout.png"
+              alt="Vansh Gour — Software Engineer"
+              className="w-full h-auto max-h-[545px] object-contain object-bottom drop-shadow-[0_24px_38px_rgba(20,18,16,0.28)]"
+              loading="eager"
+            />
           </motion.div>
-
-          {/* Right Framed Portrait & Engineering Dossier */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.08, ease: "easeOut" }}
-            className="lg:col-span-5"
-          >
-            <div className="surface-card rounded-2xl p-4 sm:p-5">
-              <div className="relative aspect-[4/4.2] w-full rounded-xl overflow-hidden border border-white/[0.08] bg-[#0B0B0D] mb-4">
-                <img
-                  src="/profile.png"
-                  alt="Vansh Gour"
-                  className="w-full h-full object-cover object-top"
-                  loading="eager"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#050505]/70 via-transparent to-transparent pointer-events-none" />
-                <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[11px] font-mono text-zinc-200 bg-black/70 backdrop-blur-md border border-white/10 rounded-lg px-3 py-2">
-                  <span className="inline-flex items-center gap-1.5">
-                    <MapPin className="w-3 h-3 text-[#E50914]" />
-                    {profile.location}
-                  </span>
-                  <span className="text-zinc-400">Class of 2027</span>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-2 gap-2.5 text-xs">
-                <div className="p-3 rounded-lg bg-white/[0.02] border border-white/[0.06]">
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-500 block mb-0.5">
-                    Degree
-                  </span>
-                  <span className="font-medium text-white">{profile.education}</span>
-                </div>
-                <div className="p-3 rounded-lg bg-white/[0.02] border border-white/[0.06]">
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-500 block mb-0.5">
-                    Institute
-                  </span>
-                  <span className="font-medium text-white">{profile.college}</span>
-                </div>
-              </div>
-            </div>
-          </motion.div>
-        </div>
-
-        {/* Clean 4-Column Verification Metrics Strip */}
-        <div className="mt-12 sm:mt-16 pt-8 border-t border-white/[0.07] grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-          {profile.stats.map((stat) => (
-            <div key={stat.label} className="p-4 rounded-xl bg-white/[0.015] border border-white/[0.06]">
-              <div className="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
-                {stat.value}
-              </div>
-              <div className="text-xs text-zinc-400 mt-1">{stat.label}</div>
-            </div>
-          ))}
         </div>
       </div>
     </section>

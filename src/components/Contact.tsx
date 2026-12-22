@@ -50,16 +50,16 @@ export const Contact: React.FC<ContactProps> = ({ onOpenResume }) => {
   };
 
   return (
-    <section id="contact" className="py-20 sm:py-28">
+    <section id="contact" className="py-20 sm:py-28 bg-white border-t border-[#E7E1D8]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="mb-12">
-          <span className="font-mono text-xs text-[#E50914] uppercase tracking-widest block mb-2">
+          <span className="font-mono text-xs font-semibold text-[#EA580C] uppercase tracking-widest block mb-2">
             Contact
           </span>
-          <h2 className="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
-            Get in touch
+          <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-[#141210] tracking-tight">
+            Let&apos;s build something meaningful.
           </h2>
-          <p className="text-sm sm:text-base text-zinc-400 mt-2 max-w-2xl">
+          <p className="text-sm sm:text-base text-[#57534E] mt-2 max-w-2xl">
             Seeking Software Engineer roles &amp; internships (Java, Spring Boot, Python, FastAPI, React, PostgreSQL, Redis).
           </p>
         </div>
@@ -67,21 +67,21 @@ export const Contact: React.FC<ContactProps> = ({ onOpenResume }) => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Direct Channels */}
           <div className="lg:col-span-5 space-y-4">
-            <div className="surface-card rounded-2xl p-5">
-              <div className="flex items-center justify-between mb-3">
-                <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-400 flex items-center gap-2">
-                  <Mail className="w-3.5 h-3.5 text-[#E50914]" />
+            <div className="rounded-3xl bg-[#FAF8F5] border border-[#E7E1D8] p-5">
+              <div className="flex items-center justify-between mb-2.5">
+                <span className="font-mono text-[11px] uppercase tracking-wider text-[#78716C] flex items-center gap-2">
+                  <Mail className="w-3.5 h-3.5 text-[#EA580C]" />
                   Email
                 </span>
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 font-mono text-[11px] text-zinc-300 cursor-pointer transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white hover:bg-[#F3EFE9] border border-[#E7E1D8] font-mono text-[11px] text-[#57534E] cursor-pointer transition-colors"
                 >
                   {copiedEmail ? (
                     <>
-                      <Check className="w-3 h-3 text-emerald-400" />
-                      <span className="text-emerald-400">Copied</span>
+                      <Check className="w-3 h-3 text-emerald-600" />
+                      <span className="text-emerald-700 font-medium">Copied</span>
                     </>
                   ) : (
                     <>
@@ -93,30 +93,30 @@ export const Contact: React.FC<ContactProps> = ({ onOpenResume }) => {
               </div>
               <a
                 href={`mailto:${profile.email}`}
-                className="font-display font-semibold text-base text-white hover:text-[#E50914] transition-colors break-all"
+                className="font-display font-bold text-base text-[#141210] hover:text-[#EA580C] transition-colors break-all"
               >
                 {profile.email}
               </a>
             </div>
 
-            <div className="surface-card rounded-2xl p-5 space-y-3 text-sm">
-              <div className="flex items-center gap-3 text-zinc-300">
-                <Phone className="w-4 h-4 text-[#E50914] shrink-0" />
+            <div className="rounded-3xl bg-[#FAF8F5] border border-[#E7E1D8] p-5 space-y-3 text-sm">
+              <div className="flex items-center gap-3 text-[#292524]">
+                <Phone className="w-4 h-4 text-[#EA580C] shrink-0" />
                 <span className="font-mono text-xs">{profile.phone}</span>
               </div>
-              <div className="flex items-center gap-3 text-zinc-300">
-                <MapPin className="w-4 h-4 text-[#E50914] shrink-0" />
-                <span className="text-xs text-zinc-400">{profile.location}</span>
+              <div className="flex items-center gap-3 text-[#57534E]">
+                <MapPin className="w-4 h-4 text-[#EA580C] shrink-0" />
+                <span className="text-xs">{profile.location}</span>
               </div>
             </div>
 
-            <div className="surface-card rounded-2xl p-5 space-y-3">
+            <div className="rounded-3xl bg-[#FAF8F5] border border-[#E7E1D8] p-5 space-y-3">
               <div className="flex items-center gap-2.5">
                 <a
                   href={profile.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 inline-flex items-center justify-center gap-2 py-2.5 rounded-lg bg-white/[0.03] hover:bg-white/[0.07] border border-white/[0.08] text-xs font-mono text-zinc-200 transition-colors"
+                  className="flex-1 inline-flex items-center justify-center gap-2 py-2.5 rounded-full bg-white hover:bg-[#141210] border border-[#E7E1D8] text-xs font-mono text-[#141210] hover:text-white transition-colors"
                 >
                   <GithubIcon className="w-3.5 h-3.5" />
                   <span>GitHub</span>
@@ -125,7 +125,7 @@ export const Contact: React.FC<ContactProps> = ({ onOpenResume }) => {
                   href={profile.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 inline-flex items-center justify-center gap-2 py-2.5 rounded-lg bg-white/[0.03] hover:bg-white/[0.07] border border-white/[0.08] text-xs font-mono text-zinc-200 transition-colors"
+                  className="flex-1 inline-flex items-center justify-center gap-2 py-2.5 rounded-full bg-white hover:bg-[#141210] border border-[#E7E1D8] text-xs font-mono text-[#141210] hover:text-white transition-colors"
                 >
                   <LinkedinIcon className="w-3.5 h-3.5" />
                   <span>LinkedIn</span>
@@ -135,9 +135,9 @@ export const Contact: React.FC<ContactProps> = ({ onOpenResume }) => {
               <button
                 type="button"
                 onClick={onOpenResume}
-                className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-xs font-medium text-white transition-colors cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-full bg-[#141210] hover:bg-[#EA580C] text-xs font-semibold text-white transition-colors cursor-pointer"
               >
-                <FileText className="w-3.5 h-3.5 text-[#E50914]" />
+                <FileText className="w-3.5 h-3.5" />
                 <span>Preview &amp; Download Resume PDF</span>
               </button>
             </div>
@@ -145,10 +145,10 @@ export const Contact: React.FC<ContactProps> = ({ onOpenResume }) => {
 
           {/* Direct Message Form */}
           <div className="lg:col-span-7">
-            <form onSubmit={handleSubmit} className="surface-card rounded-2xl p-6 sm:p-8 space-y-4">
+            <form onSubmit={handleSubmit} className="rounded-3xl bg-[#FAF8F5] border border-[#E7E1D8] p-6 sm:p-8 space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="name" className="block font-mono text-[11px] uppercase tracking-wider text-zinc-400 mb-1.5">
+                  <label htmlFor="name" className="block font-mono text-[11px] uppercase tracking-wider text-[#57534E] mb-1.5">
                     Name
                   </label>
                   <input
@@ -157,13 +157,13 @@ export const Contact: React.FC<ContactProps> = ({ onOpenResume }) => {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Your name"
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-black/60 border border-white/10 focus:border-[#E50914] text-sm text-white placeholder:text-zinc-600 outline-none transition-colors"
+                    className="w-full px-4 py-2.5 rounded-xl bg-white border border-[#E7E1D8] focus:border-[#EA580C] text-sm text-[#141210] placeholder:text-[#A8A29E] outline-none transition-colors"
                   />
-                  {errors.name && <p className="text-[11px] text-[#E50914] mt-1 font-mono">{errors.name}</p>}
+                  {errors.name && <p className="text-[11px] text-[#C2410C] mt-1 font-mono">{errors.name}</p>}
                 </div>
 
                 <div>
-                  <label htmlFor="email" className="block font-mono text-[11px] uppercase tracking-wider text-zinc-400 mb-1.5">
+                  <label htmlFor="email" className="block font-mono text-[11px] uppercase tracking-wider text-[#57534E] mb-1.5">
                     Email
                   </label>
                   <input
@@ -172,14 +172,14 @@ export const Contact: React.FC<ContactProps> = ({ onOpenResume }) => {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@company.com"
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-black/60 border border-white/10 focus:border-[#E50914] text-sm text-white placeholder:text-zinc-600 outline-none transition-colors"
+                    className="w-full px-4 py-2.5 rounded-xl bg-white border border-[#E7E1D8] focus:border-[#EA580C] text-sm text-[#141210] placeholder:text-[#A8A29E] outline-none transition-colors"
                   />
-                  {errors.email && <p className="text-[11px] text-[#E50914] mt-1 font-mono">{errors.email}</p>}
+                  {errors.email && <p className="text-[11px] text-[#C2410C] mt-1 font-mono">{errors.email}</p>}
                 </div>
               </div>
 
               <div>
-                <label htmlFor="message" className="block font-mono text-[11px] uppercase tracking-wider text-zinc-400 mb-1.5">
+                <label htmlFor="message" className="block font-mono text-[11px] uppercase tracking-wider text-[#57534E] mb-1.5">
                   Message
                 </label>
                 <textarea
@@ -188,18 +188,18 @@ export const Contact: React.FC<ContactProps> = ({ onOpenResume }) => {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Share role details, project scope, or technical questions..."
-                  className="w-full px-3.5 py-2.5 rounded-lg bg-black/60 border border-white/10 focus:border-[#E50914] text-sm text-white placeholder:text-zinc-600 outline-none transition-colors resize-none"
+                  className="w-full px-4 py-2.5 rounded-xl bg-white border border-[#E7E1D8] focus:border-[#EA580C] text-sm text-[#141210] placeholder:text-[#A8A29E] outline-none transition-colors resize-none"
                 />
-                {errors.message && <p className="text-[11px] text-[#E50914] mt-1 font-mono">{errors.message}</p>}
+                {errors.message && <p className="text-[11px] text-[#C2410C] mt-1 font-mono">{errors.message}</p>}
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-                <span className="font-mono text-[11px] text-zinc-500">
+                <span className="font-mono text-[11px] text-[#78716C]">
                   Opens your mail client pre-filled to {profile.email}
                 </span>
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#E50914] hover:bg-[#c80812] text-white text-sm font-medium transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#EA580C] hover:bg-[#C2410C] text-white text-sm font-semibold transition-colors cursor-pointer"
                 >
                   {sent ? (
                     <>

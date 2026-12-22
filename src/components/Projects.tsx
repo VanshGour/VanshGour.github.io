@@ -16,23 +16,23 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
     filter === "all" ? projects : projects.filter((p) => p.filterGroup === filter);
 
   return (
-    <section id="projects" className="py-20 sm:py-28 border-b border-white/[0.06]">
+    <section id="projects" className="py-20 sm:py-28">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        {/* Header & Filters */}
+        {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
-            <span className="font-mono text-xs text-[#E50914] uppercase tracking-widest block mb-2">
+            <span className="font-mono text-xs font-semibold text-[#EA580C] uppercase tracking-widest block mb-2">
               Selected Work
             </span>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
+            <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-[#141210] tracking-tight">
               Backend &amp; Full-Stack Projects
             </h2>
-            <p className="text-sm sm:text-base text-zinc-400 mt-2 max-w-2xl">
-              Verified repositories spanning high-throughput Java/Redis services, full-stack Python/React platforms, C++ packet inspection, and local-first apps.
+            <p className="text-sm sm:text-base text-[#57534E] mt-2 max-w-2xl">
+              Verified repositories spanning high-throughput Java &amp; Redis backends, full-stack Python &amp; React platforms, C++ packet inspection, and offline-first apps.
             </p>
           </div>
 
-          <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-lg bg-white/[0.03] border border-white/[0.08] self-start md:self-auto">
+          <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-full bg-white border border-[#E7E1D8] self-start md:self-auto shadow-xs">
             {[
               { id: "all", label: "All (4)" },
               { id: "fullstack", label: "Full-Stack (2)" },
@@ -42,10 +42,10 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
                 key={tab.id}
                 type="button"
                 onClick={() => setFilter(tab.id as "all" | "fullstack" | "backend")}
-                className={`px-3 py-1.5 rounded-md text-xs font-mono whitespace-nowrap transition-colors cursor-pointer ${
+                className={`px-3.5 py-1.5 rounded-full text-xs font-mono whitespace-nowrap transition-colors cursor-pointer ${
                   filter === tab.id
-                    ? "bg-[#E50914] text-white"
-                    : "text-zinc-400 hover:text-white"
+                    ? "bg-[#EA580C] text-white font-medium"
+                    : "text-[#57534E] hover:text-[#141210]"
                 }`}
               >
                 {tab.label}
@@ -67,16 +67,16 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
         </div>
 
         {/* Additional Verified Repositories */}
-        <div className="mt-14 pt-10 border-t border-white/[0.07]">
+        <div className="mt-14 pt-10 border-t border-[#E7E1D8]">
           <div className="flex items-center justify-between mb-6">
-            <h3 className="font-mono text-xs uppercase tracking-widest text-zinc-400">
-              Additional Engineering Repositories
+            <h3 className="font-mono text-xs uppercase tracking-widest text-[#78716C]">
+              More Engineering Repositories
             </h3>
             <a
               href="https://github.com/VanshGour?tab=repositories"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-xs font-mono text-zinc-400 hover:text-white transition-colors"
+              className="inline-flex items-center gap-1 text-xs font-mono font-medium text-[#57534E] hover:text-[#EA580C] transition-colors"
             >
               <span>All on GitHub</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -90,17 +90,17 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
                 href={repo.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group surface-card surface-card-hover rounded-xl p-5 flex flex-col justify-between"
+                className="group editorial-card editorial-card-hover rounded-2xl p-5 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-2">
-                    <span className="font-display font-semibold text-white group-hover:text-[#E50914] transition-colors">
+                    <span className="font-display font-bold text-[#141210] group-hover:text-[#EA580C] transition-colors">
                       {repo.name}
                     </span>
-                    <GithubIcon className="w-4 h-4 text-zinc-500 group-hover:text-white transition-colors" />
+                    <GithubIcon className="w-4 h-4 text-[#78716C] group-hover:text-[#141210] transition-colors" />
                   </div>
-                  <p className="font-mono text-[11px] text-zinc-500 mb-2.5">{repo.stack}</p>
-                  <p className="text-xs text-zinc-400 leading-relaxed">{repo.summary}</p>
+                  <p className="font-mono text-[11px] text-[#78716C] mb-2">{repo.stack}</p>
+                  <p className="text-xs text-[#57534E] leading-relaxed">{repo.summary}</p>
                 </div>
               </a>
             ))}

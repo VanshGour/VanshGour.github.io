@@ -29,7 +29,7 @@ export const App: React.FC = () => {
   }, []);
 
   return (
-    <div className="relative min-h-screen bg-[#050505] text-[#F5F5F7] font-sans selection:bg-[#E50914] selection:text-white overflow-x-hidden bg-architectural-grid">
+    <div className="relative min-h-screen bg-[#FAF8F5] text-[#141210] font-sans selection:bg-[#EA580C] selection:text-white overflow-x-hidden">
       <ScrollProgress />
 
       <Navbar
@@ -38,9 +38,12 @@ export const App: React.FC = () => {
       />
 
       <main className="relative z-10">
-        <Hero onOpenResume={() => setResumeOpen(true)} />
+        <Hero
+          onOpenResume={() => setResumeOpen(true)}
+          onOpenCommand={() => setCommandOpen(true)}
+        />
         <Projects onSelectProject={(p) => setSelectedProject(p)} />
-        <Skills />
+        <Skills onOpenResume={() => setResumeOpen(true)} />
         <Experience />
         <Contact onOpenResume={() => setResumeOpen(true)} />
       </main>

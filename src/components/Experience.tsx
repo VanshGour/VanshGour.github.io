@@ -8,22 +8,22 @@ import { GithubIcon, LinkedinIcon } from "./Icons";
 
 export const Experience: React.FC = () => {
   return (
-    <section id="experience" className="py-20 sm:py-28 border-b border-white/[0.06]">
+    <section id="experience" className="py-20 sm:py-28">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="mb-12">
-          <span className="font-mono text-xs text-[#E50914] uppercase tracking-widest block mb-2">
+          <span className="font-mono text-xs font-semibold text-[#EA580C] uppercase tracking-widest block mb-2">
             Background
           </span>
-          <h2 className="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
+          <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-[#141210] tracking-tight">
             Education, Leadership &amp; Certifications
           </h2>
-          <p className="text-sm sm:text-base text-zinc-400 mt-2 max-w-2xl">
-            Academic training in Data Science backed by campus engineering communities, operational leadership, and verified coding practice.
+          <p className="text-sm sm:text-base text-[#57534E] mt-2 max-w-2xl">
+            Academic foundations in Data Science paired with campus developer communities, operational leadership, and problem-solving practice.
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left 5 Columns: Education + Profiles */}
+          {/* Left 5 Columns: Education + Verified Profiles */}
           <div className="lg:col-span-5 space-y-5">
             {educationList.map((edu, idx) => (
               <motion.div
@@ -31,36 +31,36 @@ export const Experience: React.FC = () => {
                 initial={{ opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.35, delay: idx * 0.08 }}
-                className="surface-card rounded-2xl p-6"
+                transition={{ duration: 0.35, delay: idx * 0.06 }}
+                className="editorial-card rounded-3xl p-6"
               >
                 <div className="flex items-start justify-between gap-3 mb-3">
-                  <div className="flex items-center gap-2.5">
-                    <GraduationCap className="w-4 h-4 text-[#E50914] shrink-0" />
-                    <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-400">
+                  <div className="flex items-center gap-2">
+                    <GraduationCap className="w-4 h-4 text-[#EA580C] shrink-0" />
+                    <span className="font-mono text-[11px] uppercase tracking-wider text-[#78716C]">
                       Education
                     </span>
                   </div>
-                  <span className="font-mono text-[11px] text-zinc-400">{edu.period}</span>
+                  <span className="font-mono text-[11px] text-[#78716C]">{edu.period}</span>
                 </div>
 
-                <h3 className="font-display font-bold text-lg text-white">{edu.degree}</h3>
-                <p className="text-sm text-zinc-400 mt-0.5">{edu.institute}</p>
+                <h3 className="font-display font-bold text-lg text-[#141210]">{edu.degree}</h3>
+                <p className="text-sm text-[#57534E] mt-0.5">{edu.institute}</p>
 
-                <div className="mt-3 inline-flex items-center px-2.5 py-1 rounded bg-[#E50914]/10 border border-[#E50914]/25 font-mono text-xs text-white">
+                <div className="mt-3 inline-flex items-center px-3 py-1 rounded-full bg-[#FFF4ED] border border-[#FED7AA] font-mono text-xs font-semibold text-[#C2410C]">
                   {edu.score}
                 </div>
 
                 {edu.coursework && (
-                  <div className="mt-4 pt-4 border-t border-white/[0.06]">
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-500 block mb-2">
+                  <div className="mt-4 pt-4 border-t border-[#E7E1D8]">
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-[#78716C] block mb-2">
                       Relevant Coursework
                     </span>
                     <div className="flex flex-wrap gap-1.5">
                       {edu.coursework.map((course) => (
                         <span
                           key={course}
-                          className="px-2 py-0.5 rounded bg-white/[0.03] border border-white/[0.07] text-[11px] text-zinc-300"
+                          className="px-2.5 py-0.5 rounded-full bg-[#F7F4EF] border border-[#E7E1D8] text-[11px] text-[#57534E]"
                         >
                           {course}
                         </span>
@@ -71,9 +71,9 @@ export const Experience: React.FC = () => {
               </motion.div>
             ))}
 
-            {/* Developer Profiles Card */}
-            <div className="surface-card rounded-2xl p-6">
-              <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-400 block mb-3">
+            {/* Profiles Card */}
+            <div className="editorial-card rounded-3xl p-6">
+              <span className="font-mono text-[11px] uppercase tracking-wider text-[#78716C] block mb-3">
                 Verified Profiles &amp; Languages
               </span>
               <div className="space-y-2">
@@ -81,45 +81,45 @@ export const Experience: React.FC = () => {
                   href={profile.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between p-2.5 rounded-lg bg-white/[0.02] hover:bg-white/[0.06] border border-white/[0.06] transition-colors group"
+                  className="flex items-center justify-between p-3 rounded-2xl bg-[#FAF8F5] hover:bg-[#F3EFE9] border border-[#E7E1D8] transition-colors group"
                 >
-                  <div className="flex items-center gap-2.5 text-xs text-zinc-200">
-                    <GithubIcon className="w-4 h-4 text-zinc-400 group-hover:text-white" />
+                  <div className="flex items-center gap-2.5 text-xs font-medium text-[#141210]">
+                    <GithubIcon className="w-4 h-4 text-[#57534E] group-hover:text-[#141210]" />
                     <span>github.com/VanshGour</span>
                   </div>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-zinc-500 group-hover:text-white" />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#78716C] group-hover:text-[#EA580C]" />
                 </a>
 
                 <a
                   href={profile.leetcode}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between p-2.5 rounded-lg bg-white/[0.02] hover:bg-white/[0.06] border border-white/[0.06] transition-colors group"
+                  className="flex items-center justify-between p-3 rounded-2xl bg-[#FAF8F5] hover:bg-[#F3EFE9] border border-[#E7E1D8] transition-colors group"
                 >
-                  <div className="flex items-center gap-2.5 text-xs text-zinc-200">
-                    <Code2 className="w-4 h-4 text-zinc-400 group-hover:text-white" />
+                  <div className="flex items-center gap-2.5 text-xs font-medium text-[#141210]">
+                    <Code2 className="w-4 h-4 text-[#57534E] group-hover:text-[#141210]" />
                     <span>LeetCode · 150+ Solved</span>
                   </div>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-zinc-500 group-hover:text-white" />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#78716C] group-hover:text-[#EA580C]" />
                 </a>
 
                 <a
                   href={profile.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between p-2.5 rounded-lg bg-white/[0.02] hover:bg-white/[0.06] border border-white/[0.06] transition-colors group"
+                  className="flex items-center justify-between p-3 rounded-2xl bg-[#FAF8F5] hover:bg-[#F3EFE9] border border-[#E7E1D8] transition-colors group"
                 >
-                  <div className="flex items-center gap-2.5 text-xs text-zinc-200">
-                    <LinkedinIcon className="w-4 h-4 text-zinc-400 group-hover:text-white" />
+                  <div className="flex items-center gap-2.5 text-xs font-medium text-[#141210]">
+                    <LinkedinIcon className="w-4 h-4 text-[#57534E] group-hover:text-[#141210]" />
                     <span>LinkedIn · Vansh Gour</span>
                   </div>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-zinc-500 group-hover:text-white" />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#78716C] group-hover:text-[#EA580C]" />
                 </a>
               </div>
 
-              <div className="mt-4 pt-3 border-t border-white/[0.06] flex items-center justify-between text-xs font-mono text-zinc-400">
+              <div className="mt-4 pt-3 border-t border-[#E7E1D8] flex items-center justify-between text-xs font-mono text-[#78716C]">
                 <span>Languages</span>
-                <span className="text-zinc-200">{profile.languages.join(" · ")}</span>
+                <span className="text-[#141210] font-medium">{profile.languages.join(" · ")}</span>
               </div>
             </div>
           </div>
@@ -134,33 +134,33 @@ export const Experience: React.FC = () => {
                   initial={{ opacity: 0, y: 14 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.35, delay: idx * 0.08 }}
-                  className="surface-card rounded-2xl p-6"
+                  transition={{ duration: 0.35, delay: idx * 0.06 }}
+                  className="editorial-card rounded-3xl p-6 sm:p-7"
                 >
-                  <div className="flex flex-wrap items-start justify-between gap-2 mb-3 pb-3 border-b border-white/[0.06]">
+                  <div className="flex flex-wrap items-start justify-between gap-2 mb-3 pb-3 border-b border-[#E7E1D8]">
                     <div>
-                      <div className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#E50914] uppercase tracking-wider mb-1">
+                      <div className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold text-[#EA580C] uppercase tracking-wider mb-1">
                         <Icon className="w-3.5 h-3.5" />
                         <span>{item.kind}</span>
                       </div>
-                      <h3 className="font-display font-bold text-lg text-white">
+                      <h3 className="font-display font-bold text-lg text-[#141210]">
                         {item.role}
                       </h3>
-                      <p className="text-xs text-zinc-400">
+                      <p className="text-xs text-[#57534E]">
                         {item.organization} · {item.location}
                       </p>
                     </div>
-                    <span className="font-mono text-[11px] text-zinc-500">{item.period}</span>
+                    <span className="font-mono text-[11px] text-[#78716C]">{item.period}</span>
                   </div>
 
-                  <p className="text-sm text-zinc-300 leading-relaxed mb-4">
+                  <p className="text-sm text-[#57534E] leading-relaxed mb-4">
                     {item.description}
                   </p>
 
                   <ul className="space-y-1.5 mb-4">
                     {item.highlights.map((h) => (
-                      <li key={h} className="text-xs text-zinc-400 flex items-start gap-2">
-                        <span className="text-[#E50914] mt-0.5">•</span>
+                      <li key={h} className="text-xs text-[#57534E] flex items-start gap-2">
+                        <span className="text-[#EA580C] font-bold mt-0.5">•</span>
                         <span>{h}</span>
                       </li>
                     ))}
@@ -170,7 +170,7 @@ export const Experience: React.FC = () => {
                     {item.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="px-2 py-0.5 rounded bg-white/[0.03] border border-white/[0.06] font-mono text-[10px] text-zinc-400"
+                        className="px-2.5 py-0.5 rounded-full bg-[#F7F4EF] border border-[#E7E1D8] font-mono text-[10px] text-[#57534E]"
                       >
                         {tag}
                       </span>

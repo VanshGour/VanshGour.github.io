@@ -163,7 +163,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/80 backdrop-blur-sm"
+            className="fixed inset-0 bg-[#141210]/60 backdrop-blur-sm"
           />
 
           <motion.div
@@ -175,26 +175,26 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
             exit={{ opacity: 0, y: -10, scale: 0.98 }}
             transition={{ duration: 0.16 }}
             onClick={(e) => e.stopPropagation()}
-            className="relative z-10 w-full max-w-xl rounded-2xl bg-[#0D0D10] border border-white/12 shadow-[0_24px_70px_rgba(0,0,0,0.85)] overflow-hidden"
+            className="relative z-10 w-full max-w-xl rounded-2xl bg-white border border-[#E7E1D8] shadow-[0_24px_70px_rgba(20,18,16,0.2)] overflow-hidden"
           >
-            <div className="flex items-center gap-3 px-4 py-3.5 border-b border-white/[0.08]">
-              <Search className="w-4 h-4 text-zinc-400 shrink-0" />
+            <div className="flex items-center gap-3 px-4 py-3.5 border-b border-[#E7E1D8]">
+              <Search className="w-4 h-4 text-[#78716C] shrink-0" />
               <input
                 type="text"
                 autoFocus
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Jump to project, section, resume, or profile..."
-                className="w-full bg-transparent text-sm text-white placeholder:text-zinc-500 outline-none"
+                className="w-full bg-transparent text-sm text-[#141210] placeholder:text-[#A8A29E] outline-none"
               />
-              <kbd className="px-2 py-0.5 rounded bg-white/[0.06] border border-white/10 font-mono text-[10px] text-zinc-400">
+              <kbd className="px-2 py-0.5 rounded bg-[#F4F1EC] border border-[#E7E1D8] font-mono text-[10px] text-[#57534E]">
                 ESC
               </kbd>
             </div>
 
             <div className="max-h-80 overflow-y-auto p-2 space-y-1">
               {filtered.length === 0 ? (
-                <div className="py-8 text-center text-xs font-mono text-zinc-500">
+                <div className="py-8 text-center text-xs font-mono text-[#78716C]">
                   No matching commands.
                 </div>
               ) : (
@@ -205,15 +205,15 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                       key={item.id}
                       type="button"
                       onClick={item.run}
-                      className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-white/[0.06] text-left transition-colors cursor-pointer group"
+                      className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-[#FAF8F5] text-left transition-colors cursor-pointer group"
                     >
                       <div className="flex items-center gap-3 min-w-0">
-                        <Icon className="w-4 h-4 text-zinc-400 group-hover:text-[#E50914] shrink-0 transition-colors" />
-                        <span className="text-sm text-zinc-200 group-hover:text-white truncate">
+                        <Icon className="w-4 h-4 text-[#78716C] group-hover:text-[#EA580C] shrink-0 transition-colors" />
+                        <span className="text-sm text-[#141210] truncate">
                           {item.label}
                         </span>
                       </div>
-                      <span className="font-mono text-[11px] text-zinc-500 ml-3 shrink-0">
+                      <span className="font-mono text-[11px] text-[#78716C] ml-3 shrink-0">
                         {item.hint}
                       </span>
                     </button>
